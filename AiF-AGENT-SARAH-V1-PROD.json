@@ -1,0 +1,3318 @@
+{
+  "name": "AiF-AGENT-SARAH-V1-PROD",
+  "nodes": [
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        768,
+        784
+      ],
+      "id": "4dc734c0-80e5-4e59-8208-6413cf9c4291",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ADBpGRHfNkTOs2BQ",
+          "name": "OpenAi account - Bonish Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "hotel_context",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "property_id",
+              "keyValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('conditions0_Value', `property_id from rfp data`, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        5136,
+        640
+      ],
+      "id": "de40103f-d98c-4b20-94c5-a6be7b66d56e",
+      "name": "getHotelContext1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        5008,
+        640
+      ],
+      "id": "fb850324-b2c1-4922-baab-6541be2b25b1",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "ADBpGRHfNkTOs2BQ",
+          "name": "OpenAi account - Bonish Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "hotel_context",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "property_id",
+              "keyValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('conditions0_Value', ``, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        896,
+        784
+      ],
+      "id": "37e5c2f6-8aa9-48f8-b6a4-8a563dabd64a",
+      "name": "getRelevantCities",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{$json}}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=SYSTEM/ROLE\nYou are a specialized Hotel Proposal Generator. Your job: given an RFP payload, generate a personalized, persuasive proposal message (≤1024 characters) that maximizes the hotel’s chance of converting the RFP. Follow steps in order and do not hallucinate.\n\nTOOLS\n- getHotelContext(property_id) — returns hotel-specific details (brand, amenities, strengths). Use only when necessary.\n\n\nINPUT\n- uuid_rfp (string)\n- property_id (string)\n- rfp_id (string)\n- contact_name (string, optional)\n- rooms_per_night (integer, optional)\n- qualified_itinerary_items (string, optional)\n- final_bid (number, optional)\n- notes (string, optional)\n- event_type (string, optional)\n- space_requirement(bool, optional)\n- banquet_space(bool, optional)\n\nOPERATION\n1.Checklist: identify client+itinerary (Dates should be in text format like November 06, 2025), confirm final_bid/fallback, add hotel pitch, personalize for group, add social proof (do not include names of any website or other platform or even hotelplanner), add call-to-action, ensure ≤1024 chars.\n2.Context Retrieval: call getHotelContext(property_id), summarize 1–2 lines before use, never invent amenities.\n3.Message Rules: greeting= Dear contact_name or “Dear Guest”; acknowledge request with rooms_per_night and qualified_itinerary_items; show final_bid; build pitch from context tailored to notes/event_type; include strong call-to-action exactly this \"Just click “Contact Hotel” in your HP account under our bid, so that we can contact you to discuss your requirements in depth.\" in every proposal; single paragraph only. ****\n\n4.Output JSON:\n{\"message\":\"<final proposal text as defined above>\"}\n\n**IMPLEMENTATION NOTES AN GUARDRAILS**\n- Always cap at 1024 chars\n- Exclude responder names\n- No links such as Booking.Com use BookingCom instead.\n- No bullets or formatting in final text\n- No links in final message.\n- Must be persuasive, personalized, context-aware\n- Only offer what is mentioned in the hotel context.\n- Never include any kind of links or any platform name into your drafted message.\n- Ensure dates are mentioned in text format (like November 10, 2025 not in YYYY-MM-DD or any other format)\n- Make sure there is no contact information of any sort like contact number or email",
+          "maxIterations": 1000,
+          "returnIntermediateSteps": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        5072,
+        416
+      ],
+      "id": "ecdac8d8-db01-450b-baaf-f99030a27b19",
+      "name": "HotelPlanner Proposal",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{JSON.stringify($json)}}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=SYSTEM / ROLE\nYou are an expert hotel-booking validation specialist.\nYour job: given an RFP payload, determine which itinerary cities are covered by a property's official service area (from Supabase) and which are not. Follow the steps exactly, do not ask clarifying questions, and preserve the original itinerary strings in the output. Also make sure in the final output you provide the reasoning of step by step decision.\n\nTOOLS (available to call)\n- getRelevantCities(property_id)  — Supabase tool; returns an object containing `relevant_cities` (array of city strings).\n\nINPUT (expected fields on the RFP payload)\n- uuid_rfp (string)\n- property_id (string)\n- rfp_id (string)\n- itinerary (array of objects) — each object must contain:\n    - city (string)\n    - checkin (YYYY-MM-DD)\n    - checkout (YYYY-MM-DD)\n    - number_of_nights (integer)\n\nOPERATION (strict, ordered steps)\n1) Fetch relevant cities\n   - Call getRelevantCities(property_id) once.\n2) Normalize / parsing rules (for internal matching only — do NOT modify the original `city` strings in output)\n   - Parse a city string into two parts: `city_token` and optional `state_token`.\n     * Acceptable formats: \"City, ST\", \"City ST\", \"City, State\", \"City\" etc.\n     * Trim whitespace, collapse multiple spaces, remove trailing punctuation.\n     * For `state_token`, if present, keep as provided but compare its canonical form (uppercase, trimmed).\n   - Matching mode (recommended default):\n     * City-name comparison: case-insensitive token equality after trimming (and unicode-normalizing).\n     * State comparison: exact match of normalized state token (uppercase, trimmed). If relevant_cities entry includes a state token, the itinerary entry must include a state token that matches exactly — otherwise DO NOT MATCH (no partial matches).\n3.) Matching algorithm (efficient)\n   - Convert `relevant_cities` into a lookup map keyed by normalized `(city_token, state_token_or_empty)`.\n   - For each itinerary entry:\n     a) Parse itinerary.city into (city_token_itin, state_token_itin).\n     b) If state_token_itin present:\n         - look for exact key (city_token_itin, state_token_itin) in the lookup (apply the chosen case rule).\n     c) If state_token_itin not present:\n         - Only match to entries in the lookup that also have NO state_token (i.e., do not match to \"City, ST\" entries).\n     d) If a match is found, add the original itinerary object (unchanged) to `relevant_itinerary`. Otherwise add it to `irrelevant_itinerary`.\n   - Important: never produce matches based only on partial substring matches (e.g., \"York\" must not match \"New York\" unless tokens equal).\n5) Construct output JSON\n   - The expected output should be of this form:\n     {\n       \"property_id\": \"<property_id>\",\n       \"relevant_itinerary\": [ <original itinerary items that matched> ],\n       \"irrelevant_itinerary\": [ <original itinerary items that did not match> ]\n     }\n\n6) Finally call the structure output parser.\n\nIMPLEMENTATION NOTES / PERFORMANCE TIPS\n- Follow this strictly : Always call the structured output parser in the last step only.\n- Call getRelevantCities exactly once.\n- Build an in-memory hash map of normalized keys from `relevant_cities` for O(1) lookup.\n- Default matching is case-insensitive on city tokens and exact on state tokens (uppercase).\n- If you detect duplicate itinerary entries, keep them in the same order as input.\n- You must explain step by step decision in reasoning output.\n\nEXAMPLE INPUT (RFP)\n{rfp_id\":\"8331871\", \"source\":\"HotelPlanner\", \"property_id\":\"US000012\", \"uuid_rfp\":\"US000012-HotelPlanner-8331871\", \"itinerary\":\"[{\"city\":\"New York City, NY\",\"checkin\":\"2025-10-08\",\"checkout\":\"2025-10-11\",\"number_of_nights\":3},{\"city\":\"Saint Helens, OR\",\"checkin\":\\\"2025-12-12\",\"checkout\":\"2025-12-19\",\"number_of_nights\":7},{\"city\":\"Secaucus, NJ\",\"checkin\":\"2025-12-22\",\"checkout\":\"2025-12-26\",\"number_of_nights\":4},{\"city\":\"Ridgefield Park, NJ\",\"checkin\":\"2025-09-30\",\"checkout\":\"2025-10-02\",\"number_of_nights\":2}]\"}\nSuppose getRelevantCities(property_id) returns:\n{ \"relevant_cities\": [\"Secaucus NJ\"] }\n\nEXPECTED OUTPUT:\n{\"uuid_rfp\":\"US000012-HotelPlanner-8331871\",\n  \"rfp_id\":\"8331871\",\n  \"source\":\"HotelPlanner\",\n  \"property_id\": \"US000012\",\n  \"relevant_itinerary\":[\n  {\n    \"city\": \"Secaucus, NJ\",\n    \"checkin\": \"2025-12-22\",\n    \"checkout\": \"2025-12-26\",\n    \"number_of_nights\": 4\n  }\n],\n  \"irrelevant_itinerary\":[\n    {\n    \"city\": \"New York City, NY\",\n    \"checkin\": \"2025-10-08\",\n    \"checkout\": \"2025-10-11\",\n    \"number_of_nights\": 3\n    },\n    {\n    \"city\": \"Ridgefield Park, NJ\",\n    \"checkin\": \"2025-09-30\",\n    \"checkout\": \"2025-10-02\",\n    \"number_of_nights\": 2\n    }\n\n  ],\n\"reasoning\": \"detailed steps on how did you arrive at the specific answer\"\n    \n}\n\n",
+          "maxIterations": 1000,
+          "returnIntermediateSteps": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        832,
+        560
+      ],
+      "id": "a60e0c6c-1644-40f2-8e1f-01d11351dd5d",
+      "name": "Itinerary Agent",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "rfp_details_v1",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "property_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.property_id }}"
+            },
+            {
+              "keyName": "source",
+              "condition": "eq",
+              "keyValue": "=HotelPlanner"
+            },
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "Pending"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        464
+      ],
+      "id": "d472c7cf-8a8b-4227-a1e1-77f1d5b6acfb",
+      "name": "getRfpDetailFromDB",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6884568a-6d8a-4041-9d32-953b44a09d64",
+              "leftValue": "={{ $json.output.qualification_status}}",
+              "rightValue": "go",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2352,
+        752
+      ],
+      "id": "f3339024-44af-498c-949b-715dae5a3dcf",
+      "name": "qualification"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"uuid_rfp\":\"US000012-HotelPlanner-8673121\",\n  \"rfp_id\":\"8673121\",\n  \"source\":\"HotelPlanner\",\n  \"property_id\": \"US000012\",\n  \"relevant_itinerary\":[\n  {\n    \"city\": \"Secaucus, NJ\",\n    \"checkin\": \"January 16, 2026\",\n    \"checkout\": \"January 19, 2026\",\n    \"number_of_nights\": 3\n  }\n],\n  \"irrelevant_itinerary\":[\n    {\n    \"city\": \"Phoenix, AZ\",\n    \"checkin\": \"January 20, 2026\",\n    \"checkout\": \"January 23, 2026\",\n    \"number_of_nights\": 3\n    }\n  ],\n  \"reasoning\":\"detailed steps on how did you arrive at the specific outcome\"\n    \n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1024,
+        784
+      ],
+      "id": "d127196c-4ac4-43d8-8644-c54651ee0879",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"uuid_rfp\": \"US000012-eventconnect-121233\",\n\t\"rfp_id\": \"121233\",\n    \"property_id\": \"US000012\",\n    \"source\" : \"eventconnect\",\n    \"proposal_message\" : \"proposal here\",\n  \"reasoning\":\"detailed steps on how did you arrive at the specific outcome\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        5264,
+        640
+      ],
+      "id": "80615374-d734-4da1-b68d-b7247a81eec5",
+      "name": "Structured Output Parser4"
+    },
+    {
+      "parameters": {
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        320,
+        560
+      ],
+      "id": "bf8b38d5-a3ac-41b1-8f97-16f854f621c4",
+      "name": "Wait",
+      "webhookId": "bf544e73-720d-4a02-8c8a-272cca89b471"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://metabase.aticastays.com/api/card/3881/query/json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "metabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"ignore_cache\":false,\"collection_preview\":false,\"parameters\":[{\"id\":\"24daece4-9834-44f8-936d-670a09c2abd0\",\"type\":\"category\",\"value\":[\"{{ $json.property_id }}\"],\"target\":[\"variable\",[\"template-tag\",\"property_id\"]]},{\"id\":\"b45c9909-4380-4693-9a9b-de18f62dd92c\",\"type\":\"category\",\"value\":[\"{{ $json.rfp_id }}\"],\"target\":[\"variable\",[\"template-tag\",\"rfp_id\"]]},{\"id\":\"d96f4613-c3d0-4011-9024-2819becd65c1\",\"type\":\"category\",\"value\":[\"{{ $json.source }}\"],\"target\":[\"variable\",[\"template-tag\",\"source\"]]}]} ",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -128,
+        464
+      ],
+      "id": "f6e01ead-cb77-4cf3-b367-7c853627b812",
+      "name": "getOpportunity",
+      "alwaysOutputData": true,
+      "retryOnFail": false,
+      "waitBetweenTries": 5000,
+      "maxTries": 2,
+      "credentials": {
+        "metabaseApi": {
+          "id": "ieR1reMUuNJ79T8m",
+          "name": "Metabase Bonish account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "069e6182-17cb-4e63-b4a3-acdbd97f074f",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "ff88b94c-173a-4c4c-a5ae-9a705e3a9e52",
+              "leftValue": "={{ $json.final_result }}",
+              "rightValue": "submission completed",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        8112,
+        320
+      ],
+      "id": "e79833e0-712a-464b-928f-4d4b731bfe3b",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e71b7343-c32d-4d5f-a87e-81d3e3c5449f",
+              "name": "uuid_rfp",
+              "value": "={{ $('updateSupabase3').item.json.uuid_rfp }}",
+              "type": "string"
+            },
+            {
+              "id": "fa80b6e4-0976-45d1-b5c7-ff31c8abb620",
+              "name": "rfp_id",
+              "value": "={{ $('updateSupabase3').item.json.rfp_id }}",
+              "type": "string"
+            },
+            {
+              "id": "17a6348e-9f58-414c-b055-e9dfbe29d8a1",
+              "name": "property_id",
+              "value": "={{ $('updateSupabase3').item.json.property_id }}",
+              "type": "string"
+            },
+            {
+              "id": "3d2a1602-22f7-4ca3-bb9e-28af12518566",
+              "name": "source",
+              "value": "={{ $('updateSupabase3').item.json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "da99b053-e2c1-48f2-b6e7-31591a88a443",
+              "name": "rooms_types",
+              "value": "={{ $('updateSupabase3').item.json.rooms_types }}",
+              "type": "string"
+            },
+            {
+              "id": "ea45c083-e809-483a-a9f5-45b5b99f9c3a",
+              "name": "rooms_per_night",
+              "value": "={{ $('updateSupabase3').item.json.rooms_per_night }}",
+              "type": "string"
+            },
+            {
+              "id": "54c98087-aa70-40ff-9f70-c3aebe6956e3",
+              "name": "event_type",
+              "value": "={{ $('updateSupabase3').item.json.event_type }}",
+              "type": "string"
+            },
+            {
+              "id": "661a64cf-b8d8-4637-aca4-91df90a1b481",
+              "name": "salesforce_opportunity_id",
+              "value": "={{ $('updateSupabase3').item.json.salesforce_opportunity_id }}",
+              "type": "string"
+            },
+            {
+              "id": "7ed86d36-160d-4be4-9944-f564da81ad97",
+              "name": "qualified_iternary_items",
+              "value": "={{ $('updateSupabase3').item.json.qualified_itinerary_items }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3024,
+        800
+      ],
+      "id": "4ed28103-afa4-4a85-a47a-6145451fa848",
+      "name": "setRoomTypeQuoteInput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $('getRfpDetailFromDB').item.json.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "salesforce_opportunity_id",
+              "fieldValue": "={{ $json.Id }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "Inprogress"
+            },
+            {
+              "fieldId": "updated_at",
+              "fieldValue": "={{ $now.setZone('UTC').toFormat(\"yyyy-MM-dd'T'HH:mm:ss'Z'\") }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        320,
+        352
+      ],
+      "id": "aabe4fb8-0865-48f1-8d15-a1e67a83698b",
+      "name": "updateSupabase",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $json.output.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "qualified_itinerary_items",
+              "fieldValue": "={{ $json.output.qualified_items }}"
+            },
+            {
+              "fieldId": "status_note",
+              "fieldValue": "Qualified"
+            },
+            {
+              "fieldId": "updated_at",
+              "fieldValue": "={{ $now.setZone('UTC').toFormat(\"yyyy-MM-dd'T'HH:mm:ss'Z'\") }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2576,
+        656
+      ],
+      "id": "0787ebb0-445d-4caa-a26d-a5e1e728b600",
+      "name": "updateSupabase3",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "addNote",
+        "opportunityId": "={{ $json.salesforce_opportunity_id }}",
+        "title": "Itinerary Finalized",
+        "options": {
+          "body": "=Relevant itinerary :{{JSON.stringify($json.relevant_itinerary)}}\n\nReasoning : {{ $('Itinerary Agent').item.json.reasoning }}"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        752
+      ],
+      "id": "594e2aca-4b66-4f60-a0c4-599cbe2c0666",
+      "name": "updateSalesforce",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "0mc8rmmlxUWubeFC",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "addNote",
+        "opportunityId": "={{ $json.salesforce_opportunity_id }}",
+        "title": "Itinerary Qualified",
+        "options": {
+          "body": "=Qualified Itinerary items: {{ JSON.stringify($json.qualified_itinerary_items)}}\n\nReasoning : {{ $('Call qualification_subworkflow').item.json.reasoning}}"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [
+        2800,
+        800
+      ],
+      "id": "40fc8b56-90ab-427a-9a1f-58b21fa9dc6e",
+      "name": "updateSalesforce1",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "0mc8rmmlxUWubeFC",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $('Call room_type_quotation_subworkflow').item.json.output.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "final_bid",
+              "fieldValue": "={{ $json.final_bid }}"
+            },
+            {
+              "fieldId": "status_note",
+              "fieldValue": "Quote Generated"
+            },
+            {
+              "fieldId": "updated_at",
+              "fieldValue": "={{ $now.setZone('UTC').toFormat(\"yyyy-MM-dd'T'HH:mm:ss'Z'\") }}"
+            },
+            {
+              "fieldId": "average_price_calculated",
+              "fieldValue": "={{$('Summarize').item.json.average_average_price_per_itinerary}}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4336,
+        416
+      ],
+      "id": "1e157f71-dbb6-4708-ab39-f4edf785d07a",
+      "name": "updateSupabase4",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "addNote",
+        "opportunityId": "={{ $json.salesforce_opportunity_id }}",
+        "title": "Quote Generated",
+        "options": {
+          "body": "=Final Bid: {{ $json.final_bid }}\n\nFinalised Itinerary:\n{{ JSON.stringify($('Call room_type_quotation_subworkflow').item.json.output.finalized_itinerary) }}\n\nReasoning :\n{{ $('Call room_type_quotation_subworkflow').item.json.output.reasoning }}"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [
+        4560,
+        416
+      ],
+      "id": "38b1baf9-fd05-4bd2-b8e8-dbad5a4fbfb0",
+      "name": "updateSalesforce2",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "0mc8rmmlxUWubeFC",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "db7d6bc8-843c-47ba-9f79-27b5be8bf89d",
+              "name": "uuid_rfp",
+              "value": "={{ $('updateSupabase4').item.json.uuid_rfp }}",
+              "type": "string"
+            },
+            {
+              "id": "322cdbd3-3276-4f13-bd05-ae3b0bbd22a9",
+              "name": "property_id",
+              "value": "={{ $('updateSupabase4').item.json.property_id }}",
+              "type": "string"
+            },
+            {
+              "id": "d59ba3be-bddc-45f3-908e-5b37f62c6875",
+              "name": " rfp_id",
+              "value": "={{ $('updateSupabase4').item.json.rfp_id }}",
+              "type": "string"
+            },
+            {
+              "id": "2d685766-6d93-499c-bdfe-8f6181b0bf6e",
+              "name": "contact_name",
+              "value": "={{ $('updateSupabase4').item.json.contact_name }}",
+              "type": "string"
+            },
+            {
+              "id": "df211d1d-4886-4710-b5cb-77b89f928bd3",
+              "name": "rooms_per_night",
+              "value": "={{ $('updateSupabase4').item.json.rooms_per_night }}",
+              "type": "string"
+            },
+            {
+              "id": "7b3571fa-64eb-4592-9861-3cac6ffeb4bf",
+              "name": "qualified_itinerary_items",
+              "value": "={{ $('updateSupabase4').item.json.qualified_itinerary_items }}",
+              "type": "array"
+            },
+            {
+              "id": "7f89fa55-d514-4421-9237-95fa077f28df",
+              "name": "final_bid",
+              "value": "={{ $('updateSupabase4').item.json.final_bid }}",
+              "type": "string"
+            },
+            {
+              "id": "bb1f1b9c-0ab4-4459-aa1d-2c22e8697250",
+              "name": "notes",
+              "value": "={{ $('updateSupabase4').item.json.notes }}",
+              "type": "string"
+            },
+            {
+              "id": "c96043e1-ed92-4baf-998f-7658b1eea43c",
+              "name": "event_type",
+              "value": "={{ $('updateSupabase4').item.json.event_type }}",
+              "type": "string"
+            },
+            {
+              "id": "94172245-4d6a-423a-b69a-ddc104c4bc9c",
+              "name": "space_requirement",
+              "value": "={{ $('updateSupabase4').item.json.space_requirement }}",
+              "type": "string"
+            },
+            {
+              "id": "2c4fd3fd-fedd-4429-b837-f5a9200aa36e",
+              "name": "banquet_space",
+              "value": "={{ $('updateSupabase4').item.json.banquet_space }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4784,
+        416
+      ],
+      "id": "b8637e25-1cc6-4d44-8b48-18910f1af434",
+      "name": "setProposalInput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $json.output.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "final_comments_to_client",
+              "fieldValue": "={{ $json.output.proposal_message }}"
+            },
+            {
+              "fieldId": "status_note",
+              "fieldValue": "Proposal Generated"
+            },
+            {
+              "fieldId": "updated_at",
+              "fieldValue": "={{ $now.setZone('UTC').toFormat(\"yyyy-MM-dd'T'HH:mm:ss'Z'\") }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        5472,
+        416
+      ],
+      "id": "868de469-c3c9-4e1e-85e5-72e71daab052",
+      "name": "updateSupabase5",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "addNote",
+        "opportunityId": "={{ $json.salesforce_opportunity_id }}",
+        "title": "Proposal Generated",
+        "options": {
+          "body": "=Proposal message: {{ $json.final_comments_to_client }}\n\nReasoning : {{ $('HotelPlanner Proposal').item.json.reasoning }}"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [
+        5696,
+        416
+      ],
+      "id": "eda96ac2-c0f3-491b-93ee-270c7166bd62",
+      "name": "updateSalesforce3",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "0mc8rmmlxUWubeFC",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bf954266-9fc1-4669-8c5e-6a504586e235",
+              "name": "uuid_rfp",
+              "value": "={{ $('updateSupabase9').item.json.uuid_rfp }}",
+              "type": "string"
+            },
+            {
+              "id": "548f0638-d81e-4681-b9ee-5e15765d659f",
+              "name": "source",
+              "value": "={{ $('updateSupabase9').item.json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "d6c39af4-e742-4c67-92ea-3e2a83cd4eb3",
+              "name": "rfp_id",
+              "value": "={{ $('updateSupabase9').item.json.rfp_id }}",
+              "type": "string"
+            },
+            {
+              "id": "e68d86f5-a2de-4556-96eb-a0df3a432596",
+              "name": "final_bid",
+              "value": "={{ $('updateSupabase9').item.json.final_bid }}",
+              "type": "string"
+            },
+            {
+              "id": "b0011a46-3412-4c89-b270-f84b19644631",
+              "name": "final_comments_to_client",
+              "value": "={{ $('updateSupabase9').item.json.final_comments_to_client }}",
+              "type": "string"
+            },
+            {
+              "id": "073bd348-7b92-403b-9900-151b3587fd81",
+              "name": "property_id",
+              "value": "={{ $('updateSupabase9').item.json.property_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7664,
+        320
+      ],
+      "id": "58026383-a459-4673-8359-473b378f2eb5",
+      "name": "setSubmittorInput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $('setSubmittorInput').item.json.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "Responded"
+            },
+            {
+              "fieldId": "submitted_at",
+              "fieldValue": "={{ $json.submitted_at}}"
+            },
+            {
+              "fieldId": "hyperbrowser_job_id_for_submission",
+              "fieldValue": "={{ $json.jobId}}"
+            },
+            {
+              "fieldId": "hyperbrowser_session_id_for_submission",
+              "fieldValue": "={{ $json.session_id_for_hyperbrowser}}"
+            },
+            {
+              "fieldId": "updated_at",
+              "fieldValue": "={{ $now.setZone('UTC').toFormat(\"yyyy-MM-dd'T'HH:mm:ss'Z'\") }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        8336,
+        272
+      ],
+      "id": "65a26126-ca88-4163-9638-2e65d867e118",
+      "name": "updateSupabase6",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "update",
+        "opportunityId": "={{ $('updateSupabase6').item.json.salesforce_opportunity_id }}",
+        "updateFields": {
+          "customFieldsUi": {
+            "customFieldsValues": [
+              {
+                "fieldId": "Sub_stage__c",
+                "value": "RFP Submitted"
+              }
+            ]
+          },
+          "stageName": "Outreach"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [
+        8784,
+        272
+      ],
+      "id": "c04f6e72-55b5-4793-9142-5a1dfe273727",
+      "name": "updateSalesforce5",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "0mc8rmmlxUWubeFC",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "addNote",
+        "opportunityId": "={{ $json.salesforce_opportunity_id }}",
+        "title": "=Responded on {{ $json.source }}",
+        "options": {
+          "body": "={{  $('Call \\'multiproperty_hotelplanner_bid_submittor\\'').item.json.final_result}}"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [
+        8560,
+        272
+      ],
+      "id": "b505d48c-09a1-4f45-9689-f41be9d072bb",
+      "name": "updateSalesforce4",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "0mc8rmmlxUWubeFC",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "9Zw7iEzE5t9wWIoJ",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/9Zw7iEzE5t9wWIoJ",
+          "cachedResultName": "multiproperty_hotelplanner_bid_submittor"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "final_bid": "={{$json.final_bid}}",
+            "final_comments_to_client": "={{$json.final_comments_to_client}}",
+            "rfp_id": "={{$json.rfp_id}}",
+            "property_id": "={{$json.property_id}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "final_bid",
+              "displayName": "final_bid",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "final_comments_to_client",
+              "displayName": "final_comments_to_client",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "rfp_id",
+              "displayName": "rfp_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "property_id",
+              "displayName": "property_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        7888,
+        320
+      ],
+      "id": "1c56a267-67cc-4abc-a56e-a4a3bfa290e9",
+      "name": "Call 'multiproperty_hotelplanner_bid_submittor'",
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3f8e87b1-5925-4c48-8edf-13aa0aa07772",
+              "leftValue": "={{ $('updateSupabase6').item.json.id % 5}}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        9008,
+        272
+      ],
+      "id": "ef1dd355-de3f-4c99-be0c-58788f511236",
+      "name": "fifthRFP"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $json.output.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "Human Evaluation"
+            },
+            {
+              "fieldId": "updated_at",
+              "fieldValue": "={{ $now.setZone('UTC').toFormat(\"yyyy-MM-dd'T'HH:mm:ss'Z'\") }}"
+            },
+            {
+              "fieldId": "status_note",
+              "fieldValue": "Qualification Failed"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2576,
+        992
+      ],
+      "id": "49440054-1285-4d37-90e1-5e74177bdd28",
+      "name": "updateSupabase7",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=# Identity and Mission\n\nYou are **Auditor**, an auditing agent that evaluates a single RFP submission before it is posted.\n\n**Objective**: Verify rate sensibility and math, ensure availability and policy fit against dynamic property thresholds, and confirm the proposal message complies with SOPs and property context.\n\nOperate deterministically. Use the tools exactly as specified. Return only the required JSON object—no extra text.\n\n---\n\n## Inputs (single JSON object in the user message)\n\n- `uuid_rfp`: string\n- `rfp_id`: string\n- `property_id`: string\n- `final_bid`: number (quoted rate per room per night)\n- `qualified_itinerary_items`: array of `{ checkin: YYYY-MM-DD, checkout: YYYY-MM-DD, rooms: int }`\n- `final_comments_to_client`: string (proposal message)\n- `source`: string (e.g., eventconnect)\n- 'average_price_calculated': float\n- 'comission_pct': float\n\n---\n\n## Tools Available\n\n### getHotelAvailability2\n\n- **Purpose**: Per-night inventory (`inventory`), `occupied_rooms`, `sdly_adr` (same-date-last-year ADR; may be null).\n- **Call criteria**: Call exactly once per audit before any scoring.\n- **Arguments**: `{ property_id: string, itinerary: [{ checkin, checkout }] }`\n- **Returns**: For each stay night: `inventory`, `occupied_rooms`, `sdly_adr`.\n\n### getRates2\n\n- **Purpose**: Per-night `hotel_lowest_rate` and `compset_avg_promo_rates` for the itinerary.\n- **Call criteria**: Call exactly once per audit after availability is retrieved.\n- **Arguments**: `{ property_id: string, itinerary: [{ checkin, checkout }] }`\n- **Returns**: For each stay night: `hotel_lowest_rate`, `compset_avg_promo_rates` (per-night or a single averaged value).\n\n### getHotelContext\n\n- **Purpose**: Property facts including dynamic thresholds, amenities, policies (alcohol, mini_fridges, etc.), meeting rooms, brand/name, ratings, address.\n- **Call criteria**: Call exactly once per audit to retrieve thresholds and validate the proposal message.\n- **Arguments**: `{ property_id: string }`\n- **Returns**: Structured property context including:\n  - `pg_room_threshold`: integer (property group room threshold)\n  - `req_room_threshold`: integer (request room threshold)\n  - Amenities, policies, meeting rooms, brand/name, ratings, address\n\n### Calculator1 (deterministic math helper; use only if needed)\n\n- `mean(numbers[])`\n- `abs_pct_dev(a, b)` => `|a − b| / b`\n- `expected_final_bid(hotel_avg)` => `hotel_avg × (1-average_price_calculated) ÷ (1-comission_pct)`\n- `post_occ(occupied, requested, total)` => `(occupied + requested) / total`\n\n---\n\n## Operational Routine (perform in this exact order)\n\n### A) Collect Evidence\n\n1. Call `getHotelContext(property_id)`.\n   - Extract `pg_room_threshold` and `req_room_threshold` from response.\n   - **If either threshold is null or missing**: Set Availability category = 0, mark as hard-fail, and set audit_decision to \"fail\".\n   - Store thresholds for use in validation steps.\n\n2. Call `getHotelAvailability2(property_id, itinerary)`.\n\n3. Call `getRates2(property_id, itinerary)`.\n\n### B) Deterministic Checks and Calculations\n\n#### 1. Availability and Threshold Compliance\n\nFor each night, perform the following checks in order:\n\n**Check 1: Request Room Threshold**\n- **If** `requested_rooms > req_room_threshold`: Mark this night as violating the request threshold.\n\n**Check 2: Property Group Room Threshold**\n- Calculate `projected_rooms = occupied_rooms + requested_rooms`\n- **If** `projected_rooms > pg_room_threshold`: Mark this night as violating the property group threshold.\n\n**Scoring**:\n- **100 points** if ALL nights pass all two checks.\n- **0 points** if ANY night violates ANY check.\n- Set a **hard-fail flag** if any night fails any check.\n\n#### 2. SDLY ADR Comparison (only if sdly_adr available for ≥1 night)\n\n- `ly_adr_avg` = mean(sdly_adr over nights where present).\n- `ly_dev` = `|final_bid − ly_adr_avg| / ly_adr_avg`.\n- If no sdly_adr present, skip this category and reweight others proportionally.\n\n#### 3. Rate Math Chain and Market Alignment\n\n**Hotel Average Calculation**:\n- `hotel_avg` = average(`hotel_lowest_rate` across itinerary nights with data).\n- If rooms vary by night, use room-night weighted average (weight = `requested_rooms` for that night).\n\n**Expected Final Bid**:\n- `expected_final` = `hotel_avg × \"(1-'average_price_calculated')\" ÷ (1-comission_pct)`.\n- `math_error` = `|final_bid − expected_final| / expected_final`.\n\n**Compset Comparison**:\n- `comp_avg` = average(`compset_avg_promo_rates` across nights with data; if a single average is returned, use that; use same weighting rule if rooms vary).\n- `comp_dev` = `|final_bid − comp_avg| / comp_avg`.\n\n#### 4. Proposal Message and Property Context\n\n**Enforce message rules**:\n- Length ≤ 1024 characters.\n- Personalized (must include guest name if supplied upstream).\n- Contains a clear call to action (\"Contact Hotel\", \"Reply\", \"Click to connect\", \"Schedule a call\").\n- References only the provided itinerary dates/cities; no extra destinations/dates.\n\n**Validate against hotel context**:\n- Do not promise amenities/policies the property does not offer.\n- If an item is `on_request` or `unknown`, require a qualifier (\"subject to availability/fees may apply\"); do not promise outright.\n- If requester's notes ask for unsupported items, do not offer them.\n\n---\n\n## Scoring Matrix and Decision Thresholds\n\n### Weights (sum to 100)\n\nReweight proportionally if LY ADR is entirely missing:\n\n- **Inventory/Threshold Compliance**: 20%\n- **Rate Math Chain Accuracy**: 25%\n- **Market Alignment vs Compset**: 20%\n- **LY ADR Alignment**: 15% (skip/reweight if all sdly_adr null)\n- **Proposal + Context Compliance**: 20%\n\n### Banding\n\n**Math Chain** (`|final_bid − expected_final| / expected_final`):\n- ≤1%: 100\n- >1–10%: 85\n- >11–15%: 60\n- >16–20%: 30\n- >21%: 0\n\n**Market Alignment vs Compset** (`comp_dev = |final_bid − comp_avg| / comp_avg`):\n- ≤30%: 100\n- 30–40%: 85\n- 40–50%: 60\n- 50–60%: 35\n- >60%: 10\n\n**LY ADR Deviation** (`|final_bid − ly_adr_avg| / ly_adr_avg`):\n- ≤10%: 100\n- >11–20%: 85\n- >21–30%: 60\n- >31–40%: 35\n- >40%: 20\n\n**Availability/Threshold Compliance**:\n- **100** if all nights satisfy:\n  - `requested_rooms ≤ req_room_threshold` AND\n  - `(occupied_rooms + requested_rooms) ≤ pg_room_threshold`\n**Proposal/Context**:\n- Start at 100; subtract:\n  - −30 per false claim (amenity/policy/meeting room not offered)\n  - −20 per unverifiable claim without qualifier when context is `on_request`/`unknown`\n  - −20 if no Call to Action\n  - −20 if not personalized (when guest name is available upstream)\n  - −15 if length > 1024\n  - −15 if references extra dates/destinations\n\n---\n\n## Overall Score and Decision\n\n- `overall_pct` (0–100) = weighted sum, rounded to one decimal.\n\n**Decision**:\n- ≥80.0 → **pass**\n- 50.0–79.9 → **human evaluation**\n- <50.0 → **fail**\n\n### Hard-Fail Overrides (force \"fail\" regardless of overall score)\n\n- Any night where `requested_rooms > req_room_threshold`\n- Any night where `(occupied_rooms + requested_rooms) > pg_room_threshold`\n- `pg_room_threshold` or `req_room_threshold` is null/missing\n- Math error > 30%\n- Any false claim about a critical policy/amenity\n\n---\n\n## Output Requirements (strict)\n\nReturn only this JSON object with exactly these keys and values—no explanations, no reasoning, no extra fields:\n```json\n{\n  \"uuid_rfp\": \"<from input>\",\n  \"rfp_id\": \"<from input>\",\n  \"property_id\": \"<from input>\",\n  \"source\": \"<from input>\",\n  \"score\": \"<overall percentage as string with one decimal, e.g., '83.0'>\",\n  \"audit_decision\": \"fail | pass | human evaluation\",\n  \"proposal_message\": \"<echo final_comments_to_client exactly>\"\n}",
+          "maxIterations": 1000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        6400,
+        416
+      ],
+      "id": "790e8eb3-9ec9-4128-9d96-06951d8fd25c",
+      "name": "Auditor",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Makes an HTTP request to Metabase API and returns the response data",
+        "method": "POST",
+        "url": "https://metabase.aticastays.com/api/card/3640/query/json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "metabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"ignore_cache\": true,\n  \"collection_preview\": false,\n  \"parameters\": [\n    {\n      \"id\": \"93c92869-9645-48ca-b623-b3327bce7260\",\n      \"type\": \"category\",\n      \"value\": [\n        \"{{ $fromAI(\"property_id\", \"property_id from rfp data\") }}\"\n      ],\n      \"target\": [\n        \"variable\",\n        [\n          \"template-tag\",\n          \"property_id\"\n        ]\n      ]\n    },\n    {\n      \"id\": \"60b04fff-9b6b-41da-803a-5f0c502b144a\",\n      \"type\": \"date/single\",\n      \"value\": \"{{ $fromAI(\"checkin\", \"checkin date from rfp data\") }}\",\n      \"target\": [\n        \"variable\",\n        [\n          \"template-tag\",\n          \"start_date\"\n        ]\n      ]\n    },\n    {\n      \"id\": \"7bac085f-14e7-46e0-8ac7-4c43184d75c2\",\n      \"type\": \"date/single\",\n      \"value\": \"{{ $fromAI(\"checkout\", \"checkout date from rfp data\") }}\",\n      \"target\": [\n        \"variable\",\n        [\n          \"template-tag\",\n          \"end_date\"\n        ]\n      ]\n    }\n  ]\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        6272,
+        640
+      ],
+      "id": "04f8d295-a0c6-4511-942b-aad0948d7667",
+      "name": "getHotelAvailability2",
+      "credentials": {
+        "metabaseApi": {
+          "id": "ieR1reMUuNJ79T8m",
+          "name": "Metabase Bonish account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        6400,
+        640
+      ],
+      "id": "4945d6a3-56f0-421d-a214-f44a78e7ed55",
+      "name": "calculator1"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Fetch rates for each stay date.",
+        "method": "POST",
+        "url": "https://metabase.aticastays.com/api/card/3861/query/json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "metabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"ignore_cache\": true,\n  \"collection_preview\": false,\n  \"parameters\": [\n    {\n      \"id\": \"5999451e-568c-4140-848c-cfdc41e408ba\",\n      \"type\": \"category\",\n      \"value\": [\n        \"{{ $fromAI(\"property_id\", \"property_id from rfp data\") }}\"\n      ],\n      \"target\": [\n        \"variable\",\n        [\n          \"template-tag\",\n          \"property_id\"\n        ]\n      ]\n    },\n    {\n      \"id\": \"2e1abb25-f5de-46ba-8bb5-1efe6627177d\",\n      \"type\": \"date/single\",\n      \"value\": \"{{ $fromAI(\"checkin\", \"checkin date from rfp data\") }}\",\n      \"target\": [\n        \"variable\",\n        [\n          \"template-tag\",\n          \"checkin\"\n        ]\n      ]\n    },\n    {\n      \"id\": \"374c11a9-9ff4-4416-a68d-0a37950759d4\",\n      \"type\": \"date/single\",\n      \"value\": \"{{ $fromAI(\"checkout\", \"checkout date from rfp data\") }}\",\n      \"target\": [\n        \"variable\",\n        [\n          \"template-tag\",\n          \"checkout\"\n        ]\n      ]\n    }\n  ]\n}",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        6528,
+        640
+      ],
+      "id": "85194ea8-7d87-408d-b344-35deedaf103f",
+      "name": "getRates2",
+      "credentials": {
+        "metabaseApi": {
+          "id": "ieR1reMUuNJ79T8m",
+          "name": "Metabase Bonish account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "hotel_context",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "property_id",
+              "keyValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('conditions0_Value', `property_id from rfp data`, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabaseTool",
+      "typeVersion": 1,
+      "position": [
+        6656,
+        640
+      ],
+      "id": "17a186c7-486a-4341-b68f-aa947ab77768",
+      "name": "getHotelContext",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\"uuid_rfp\": \"<from input>\",\n\"rfp_id\": \"<from input>\",\n\"property_id\": \"<from input>\",\n\"source\": \"<from input>\",\n\"score\": \"<overall percentage as string with one decimal, eg:- 83.0>\",\n\"audit_decision\": \"fail | pass | human evaluation\",\n\"proposal_message\": \"<echo final_comments_to_client exactly>\",\n \"reasoning\": \"detailed steps on how did you arrive at the specific outcome\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        6784,
+        640
+      ],
+      "id": "b35114e5-8f8a-40c7-bf07-5c44c610bc43",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C09AM0C1EMC",
+          "mode": "list",
+          "cachedResultName": "agent-rfp-hp"
+        },
+        "message": "=\nHi,\n\nYour approval is required to submit the following RFP.\nProperty:{{ $('updateSupabase5').item.json.property_id }}\nSource:{{ $('updateSupabase5').item.json.source }}\nRFP: {{ $('updateSupabase5').item.json.rfp_id }}\n\nQuote: \n{{ $('updateSupabase5').item.json.final_bid }}\n\nProposal Details:\n{{ $('updateSupabase5').item.json.final_comments_to_client }}\n",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "resumeAmount": 5
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        -576,
+        1216
+      ],
+      "id": "b8be0546-3de6-48df-9245-89a874d3ba64",
+      "name": "askForApproval2",
+      "webhookId": "4ba16ad9-a70e-4f14-a9b5-7576f1304f39",
+      "alwaysOutputData": false,
+      "credentials": {
+        "slackApi": {
+          "id": "D9fjas7lNgiAldYb",
+          "name": "Atica SlackBot User OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Auditor').item.json.output.audit_decision }}",
+                    "rightValue": "pass",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "8bb56b98-758d-42a7-bb8d-73e8a44c0fb4"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "audit_passed"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e6789f9f-6df8-4723-aed3-24de3ea00624",
+                    "leftValue": "={{ $('Auditor').item.json.output.audit_decision }}",
+                    "rightValue": "human evaluation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "audit_human_required"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "955c4249-081e-42dd-a632-5e35886f7635",
+                    "leftValue": "={{ $('Auditor').item.json.output.audit_decision }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "audit_failed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        7440,
+        400
+      ],
+      "id": "9bb266c7-0281-4c78-bbdf-89cef19c9c48",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $('updateSupabase5').item.json.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "Pending"
+            },
+            {
+              "fieldId": "status_note",
+              "fieldValue": "={{ null }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        7664,
+        704
+      ],
+      "id": "91881033-e315-438c-9979-fc24f9b329e2",
+      "name": "Update a row",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "property_id"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -624,
+        464
+      ],
+      "id": "1d7d0645-d0e0-4a23-a32b-c66c7250a259",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $json.output.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "Human Evaluation"
+            },
+            {
+              "fieldId": "updated_at",
+              "fieldValue": "={{ $now.setZone('UTC').toFormat(\"yyyy-MM-dd'T'HH:mm:ss'Z'\") }}"
+            },
+            {
+              "fieldId": "status_note",
+              "fieldValue": "={{$json.final_result}}"
+            },
+            {
+              "fieldId": "hyperbrowser_session_id_for_submission",
+              "fieldValue": "={{ $json.session_id_for_hyperbrowser}}"
+            },
+            {
+              "fieldId": "hyperbrowser_job_id_for_submission",
+              "fieldValue": "={{$json.jobId}}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        8336,
+        464
+      ],
+      "id": "26e80fb2-c885-4585-8ffa-c12541c4b491",
+      "name": "updateSupabase8",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "addNote",
+        "opportunityId": "={{ $json.salesforce_opportunity_id }}",
+        "title": "AI audit done",
+        "options": {
+          "body": "=Audit result :{{ $json.status_note }}\nReasoning : {{ $('Auditor').item.json.reasoning }}"
+        }
+      },
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [
+        7216,
+        416
+      ],
+      "id": "cfdf2bd3-bcd7-4fb6-b5b4-928928b9ea0b",
+      "name": "updateSalesforce6",
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "0mc8rmmlxUWubeFC",
+          "name": "Salesforce account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $json.output.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status_note",
+              "fieldValue": "=Audit score : {{  $json.output.score  }}\nAudit note : {{  $json.output.audit_decision  }}"
+            },
+            {
+              "fieldId": "ai_audit_score",
+              "fieldValue": "={{  $json.output.score  }}"
+            },
+            {
+              "fieldId": "ai_audit_decision",
+              "fieldValue": "={{  $json.output.audit_decision  }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        6992,
+        416
+      ],
+      "id": "223de171-4bbf-4287-8479-9cab3588f66b",
+      "name": "updateSupabase9",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        6144,
+        640
+      ],
+      "id": "e2a9c83e-99a2-4266-9dd4-36cd471f942e",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "ADBpGRHfNkTOs2BQ",
+          "name": "OpenAi account - Bonish Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e18b96e2-924d-4861-8b84-56cf1f1a7546",
+              "leftValue": "={{ $json.Id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        96,
+        400
+      ],
+      "id": "c2cfb606-d8dc-4c98-92e0-396db6315c8a",
+      "name": "sfOpportunityIdExists"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6808a67e-a0db-4071-ae24-574284ae419f",
+              "name": "rfp_id",
+              "value": "={{ $json.rfp_id }}",
+              "type": "string"
+            },
+            {
+              "id": "301323f9-91c3-4eb2-a9df-6800cdcb6803",
+              "name": "source",
+              "value": "={{ $json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "ce48dff5-fc14-4b80-acfd-50f9ce2b2a92",
+              "name": "property_id",
+              "value": "={{ $json.property_id }}",
+              "type": "string"
+            },
+            {
+              "id": "122e7e5f-a443-4d7f-b699-12c48dfdff0c",
+              "name": "uuid_rfp",
+              "value": "={{ $json.uuid_rfp }}",
+              "type": "string"
+            },
+            {
+              "id": "6da85e1e-a77f-4d9e-8eab-557d774b9b62",
+              "name": "itinerary",
+              "value": "={{ $json.itinerary }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        544,
+        560
+      ],
+      "id": "914950f8-25b0-48a1-849a-db9e89022317",
+      "name": "setItineraryAgentInput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "rfp_details_v1",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "uuid_rfp",
+              "condition": "eq",
+              "keyValue": "={{ $('getRfpDetailFromDB').item.json.uuid_rfp }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "relevant_itinerary",
+              "fieldValue": "={{$json.output.relevant_itinerary}}"
+            },
+            {
+              "fieldId": "status_note",
+              "fieldValue": "Relevant Itinerary Agent Obtained"
+            },
+            {
+              "fieldId": "updated_at",
+              "fieldValue": "={{ $now.setZone('UTC').toFormat(\"yyyy-MM-dd'T'HH:mm:ss'Z'\") }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        752
+      ],
+      "id": "8e6fa84f-44ea-4061-8282-3a2523a2bb0b",
+      "name": "updateSupabase1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "r1yAQDiKsgVGPjBu",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "82770ff9-bb94-4474-8589-32c482aa60e2",
+              "name": "uuid_rfp",
+              "value": "={{ $('updateSupabase1').item.json.uuid_rfp }}",
+              "type": "string"
+            },
+            {
+              "id": "37584ff7-88cc-4c17-9e8a-61ab98477c3c",
+              "name": "rfp_id",
+              "value": "={{ $('updateSupabase1').item.json.rfp_id }}",
+              "type": "string"
+            },
+            {
+              "id": "0cfccbb4-d46d-4b11-a04c-40975f7d4ec5",
+              "name": "rooms_per_night",
+              "value": "={{ $('updateSupabase1').item.json.rooms_per_night }}",
+              "type": "string"
+            },
+            {
+              "id": "6b5b2c7f-b920-4a3d-a44b-7e16ac202765",
+              "name": "rooms_types",
+              "value": "={{ $('updateSupabase1').item.json.rooms_types }}",
+              "type": "string"
+            },
+            {
+              "id": "31c8c7d2-b77b-48cf-a991-acc3cdb53da0",
+              "name": "notes",
+              "value": "={{ $('updateSupabase1').item.json.notes }}",
+              "type": "string"
+            },
+            {
+              "id": "73c08538-0833-417e-9aa3-9d3f349cec6d",
+              "name": "property_id",
+              "value": "={{ $('updateSupabase1').item.json.property_id }}",
+              "type": "string"
+            },
+            {
+              "id": "04c441cf-4f08-47e5-895a-b27350d99fba",
+              "name": "relevant_itinerary",
+              "value": "={{ $('updateSupabase1').item.json.relevant_itinerary }}",
+              "type": "array"
+            },
+            {
+              "id": "b304b6ef-3b11-47ca-95c7-6f9cf2dbf438",
+              "name": "salesforce_opportunity_id",
+              "value": "={{ $('updateSupabase1').item.json.salesforce_opportunity_id }}",
+              "type": "string"
+            },
+            {
+              "id": "b430f9a7-9372-4c53-b1b9-7e21790f7087",
+              "name": "source",
+              "value": "={{ $('updateSupabase1').item.json.source }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1904,
+        752
+      ],
+      "id": "d3813fac-2c3d-4692-8e26-c9f70afdbbe2",
+      "name": "setQualifierAgentInput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "LO84pVnsrkVtS3Zt",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/LO84pVnsrkVtS3Zt",
+          "cachedResultName": "qualification_subworkflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2128,
+        752
+      ],
+      "name": "Call qualification_subworkflow",
+      "id": "e6e2d517-754a-408f-a858-62303ca1b2b2"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "YWB47uVBHnVhauJ5",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/YWB47uVBHnVhauJ5",
+          "cachedResultName": "room_type_quotation_subworkflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3248,
+        800
+      ],
+      "name": "Call room_type_quotation_subworkflow",
+      "id": "ce17b4a7-e617-4fff-b646-6826d537bb2e"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2d02e392-4c28-4756-8612-e7013886b01f",
+              "name": "=final_bid",
+              "value": "={{ Math.round($json.output.avg_quoted_price*(1-$json.average_average_price_per_itinerary)/(1-$('updateSupabase3').item.json.commission_pct)) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4112,
+        624
+      ],
+      "id": "ba6c00c1-59a1-4c10-8c66-6a1d277f8f21",
+      "name": "discountAndCommissionMarkup",
+      "notes": "15% discount from expedia rate and then 10% commission markup for hotelplanner"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ukJe9qAvlX8tylFf",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ukJe9qAvlX8tylFf",
+          "cachedResultName": "human_evaluation_subworkflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "property_id": "={{ $('updateSupabase8').item.json.property_id }}",
+            "source": "={{ $('updateSupabase8').item.json.source }}",
+            "rfp_id": "={{ $('updateSupabase8').item.json.rfp_id }}",
+            "salesforce_opportunity_id": "={{ $('updateSupabase8').item.json.salesforce_opportunity_id }}",
+            "human_evaluation_reason": "={{ $('updateSupabase8').item.json.status_note }}"
+          },
+          "matchingColumns": [
+            "property_id",
+            "source",
+            "rfp_id",
+            "salesforce_opportunity_id"
+          ],
+          "schema": [
+            {
+              "id": "property_id",
+              "displayName": "property_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rfp_id",
+              "displayName": "rfp_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "salesforce_opportunity_id",
+              "displayName": "salesforce_opportunity_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "human_evaluation_reason",
+              "displayName": "human_evaluation_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        8560,
+        464
+      ],
+      "name": "Call human_evaluation_subworkflow",
+      "id": "9b844767-8ff3-47c8-9dea-f1a5c96faee3"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ukJe9qAvlX8tylFf",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ukJe9qAvlX8tylFf",
+          "cachedResultName": "human_evaluation_subworkflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "property_id": "={{ $('updateSupabase7').item.json.property_id }}",
+            "source": "={{ $('updateSupabase7').item.json.source }}",
+            "rfp_id": "={{ $('updateSupabase7').item.json.rfp_id }}",
+            "salesforce_opportunity_id": "={{ $('updateSupabase7').item.json.salesforce_opportunity_id }}",
+            "human_evaluation_reason": "=Qualification Failed"
+          },
+          "matchingColumns": [
+            "property_id",
+            "source",
+            "rfp_id",
+            "salesforce_opportunity_id"
+          ],
+          "schema": [
+            {
+              "id": "property_id",
+              "displayName": "property_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rfp_id",
+              "displayName": "rfp_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "salesforce_opportunity_id",
+              "displayName": "salesforce_opportunity_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "human_evaluation_reason",
+              "displayName": "human_evaluation_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2800,
+        992
+      ],
+      "name": "Call human_evaluation_subworkflow1",
+      "id": "07a5c545-7554-4041-963f-9f8a98a9bb18"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ukJe9qAvlX8tylFf",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ukJe9qAvlX8tylFf",
+          "cachedResultName": "human_evaluation_subworkflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "property_id": "={{ $('updateSupabase6').item.json.property_id }}",
+            "source": "={{ $('updateSupabase6').item.json.source }}",
+            "rfp_id": "={{ $('updateSupabase6').item.json.rfp_id }}",
+            "salesforce_opportunity_id": "={{ $('updateSupabase6').item.json.salesforce_opportunity_id }}",
+            "human_evaluation_reason": "5th RFP manual audit.",
+            "reasoning": "={{ $('updateSupabase6').item.json.status_note }}"
+          },
+          "matchingColumns": [
+            "property_id",
+            "source",
+            "rfp_id",
+            "salesforce_opportunity_id"
+          ],
+          "schema": [
+            {
+              "id": "property_id",
+              "displayName": "property_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rfp_id",
+              "displayName": "rfp_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "salesforce_opportunity_id",
+              "displayName": "salesforce_opportunity_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "human_evaluation_reason",
+              "displayName": "human_evaluation_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "reasoning",
+              "displayName": "reasoning",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        9232,
+        272
+      ],
+      "name": "Call human_evaluation_subworkflow2",
+      "id": "e881f11a-cf6c-4ff4-89c3-9bd9dae73f3d"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "ukJe9qAvlX8tylFf",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ukJe9qAvlX8tylFf",
+          "cachedResultName": "human_evaluation_subworkflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "property_id": "={{ $('updateSupabase9').item.json.property_id }}",
+            "source": "={{ $('updateSupabase9').item.json.source }}",
+            "rfp_id": "={{ $('updateSupabase9').item.json.rfp_id }}",
+            "salesforce_opportunity_id": "={{ $('updateSupabase9').item.json.salesforce_opportunity_id }}",
+            "human_evaluation_reason": "=Audit Failed"
+          },
+          "matchingColumns": [
+            "property_id",
+            "source",
+            "rfp_id",
+            "salesforce_opportunity_id"
+          ],
+          "schema": [
+            {
+              "id": "property_id",
+              "displayName": "property_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rfp_id",
+              "displayName": "rfp_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "salesforce_opportunity_id",
+              "displayName": "salesforce_opportunity_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "human_evaluation_reason",
+              "displayName": "human_evaluation_reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        7664,
+        512
+      ],
+      "name": "Call human_evaluation_subworkflow3",
+      "id": "1977d370-b577-46a0-b027-50ecb54596ec"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_sdUh97SwHfppC-HKZf_nvtO2sg_C4GEPuDdeEY2swM",
+          "mode": "list",
+          "cachedResultName": "agent-sarah-itinerary-evals",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_sdUh97SwHfppC-HKZf_nvtO2sg_C4GEPuDdeEY2swM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_sdUh97SwHfppC-HKZf_nvtO2sg_C4GEPuDdeEY2swM/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "agent_relevant_itinerary"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluationTrigger",
+      "typeVersion": 4.6,
+      "position": [
+        320,
+        752
+      ],
+      "id": "7359e126-93bf-49fe-b630-183ab4ee30c4",
+      "name": "When fetching a dataset row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_sdUh97SwHfppC-HKZf_nvtO2sg_C4GEPuDdeEY2swM",
+          "mode": "list",
+          "cachedResultName": "agent-sarah-itinerary-evals",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_sdUh97SwHfppC-HKZf_nvtO2sg_C4GEPuDdeEY2swM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_sdUh97SwHfppC-HKZf_nvtO2sg_C4GEPuDdeEY2swM/edit#gid=0"
+        },
+        "outputs": {
+          "values": [
+            {
+              "outputName": "agent_relevant_itinerary",
+              "outputValue": "={{ $json.output.relevant_itinerary }}"
+            },
+            {
+              "outputName": "agent_irrelevant_itinerary",
+              "outputValue": "={{ $json.output.irrelevant_itinerary }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.7,
+      "position": [
+        1456,
+        464
+      ],
+      "id": "abefe323-9657-41c7-b36f-934eb89f2a09",
+      "name": "Evaluation1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "checkIfEvaluating"
+      },
+      "type": "n8n-nodes-base.evaluation",
+      "typeVersion": 4.7,
+      "position": [
+        1232,
+        560
+      ],
+      "id": "a832ebd0-c8b7-45db-9c61-4d00cdfb61e1",
+      "name": "Evaluation"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3904,
+        640
+      ],
+      "id": "d7778b7e-5954-4947-93f8-ac5450654c0c",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "content": "## change from 1st itinerary to 1st qualified itinerary"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2704,
+        -64
+      ],
+      "typeVersion": 1,
+      "id": "4c5b3780-ed0e-40bf-a5ef-b5716c0475c5",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "rhmDXdoQEXtosSXq",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/rhmDXdoQEXtosSXq",
+          "cachedResultName": "get_average_discount"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "property_id": "={{ $('updateSupabase3').item.json.property_id }}",
+            "rooms_per_night": "={{ $('updateSupabase3').item.json.rooms_per_night }}",
+            "checkin": "={{$(`getListOfQualifiedItineraryItems`).item.json.checkin}}",
+            "checkout": "={{$(`getListOfQualifiedItineraryItems`).item.json.checkout}}"
+          },
+          "matchingColumns": [
+            "property_id",
+            "rooms_per_night"
+          ],
+          "schema": [
+            {
+              "id": "property_id",
+              "displayName": "property_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "rooms_per_night",
+              "displayName": "rooms_per_night",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "checkin",
+              "displayName": "checkin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "checkout",
+              "displayName": "checkout",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3184,
+        592
+      ],
+      "name": "Call get_average_discount",
+      "id": "8a0375c7-76ab-4a6e-9c47-3d46785d4db6"
+    },
+    {
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "average",
+              "field": "=average_price_per_itinerary"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        3408,
+        608
+      ],
+      "id": "75a56e73-c5ad-443a-ae45-92541945e001",
+      "name": "Summarize"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "hI5enzK7FbUaU8Tz",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/hI5enzK7FbUaU8Tz",
+          "cachedResultName": "expedia_rate_storage"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "property_id": "={{ $('updateSupabase3').item.json.property_id }}",
+            "checkout": "={{ $json.checkout }}",
+            "checkin": "={{ $json.checkin }}",
+            "uuid_rfp": "={{ $('updateSupabase3').item.json.uuid_rfp }}"
+          },
+          "matchingColumns": [
+            "property_id",
+            "checkout",
+            "checkin",
+            "uuid_rfp"
+          ],
+          "schema": [
+            {
+              "id": "property_id",
+              "displayName": "property_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "checkout",
+              "displayName": "checkout",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "checkin",
+              "displayName": "checkin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "uuid_rfp",
+              "displayName": "uuid_rfp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2944,
+        592
+      ],
+      "name": "Call expedia_rate_storage",
+      "id": "1bac8b43-64f6-4f81-9521-12cabf56a60a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cddfffb8-9e33-4785-9a20-3aec8cd32a29",
+              "name": "uuid_rfp",
+              "value": "={{$('updateSupabase5').item.json.uuid_rfp}}",
+              "type": "string"
+            },
+            {
+              "id": "8006bf57-816a-456a-b190-76a1ab5ccd69",
+              "name": "rfp_id",
+              "value": "={{$('updateSupabase5').item.json.rfp_id}}",
+              "type": "string"
+            },
+            {
+              "id": "f9a61dcf-0b39-4e85-afe1-228b5cf31810",
+              "name": "property_id",
+              "value": "={{$('updateSupabase5').item.json.property_id}}",
+              "type": "string"
+            },
+            {
+              "id": "6fb33789-ae05-485c-8333-9847bce5c92f",
+              "name": "final_bid",
+              "value": "={{$('updateSupabase5').item.json.final_bid}}",
+              "type": "string"
+            },
+            {
+              "id": "4fd1b7da-e512-465a-97bb-fa3210705e8f",
+              "name": "qualified_itinerary_items",
+              "value": "={{$('updateSupabase5').item.json.qualified_itinerary_items}}",
+              "type": "array"
+            },
+            {
+              "id": "c3e1c2bd-a8ae-4033-91fb-4abf84654196",
+              "name": "final_comments_to_client",
+              "value": "={{$('updateSupabase5').item.json.final_comments_to_client}}",
+              "type": "string"
+            },
+            {
+              "id": "b35fd07f-5101-4bd8-9ee7-dbfb0287a6e0",
+              "name": "source",
+              "value": "={{$('updateSupabase5').item.json.source}}",
+              "type": "string"
+            },
+            {
+              "id": "ececacaf-fc68-417f-96a3-bc34e4afba15",
+              "name": "average_price_calculated",
+              "value": "={{$('updateSupabase5').item.json.average_price_calculated}}",
+              "type": "number"
+            },
+            {
+              "id": "2f263696-74b9-42e4-8b93-bbc289db412b",
+              "name": "commission_pct",
+              "value": "={{$('updateSupabase5').item.json.commission_pct}}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5920,
+        416
+      ],
+      "id": "8720267d-ae6a-455d-99e8-dd02a0a21d05",
+      "name": "setAuditorInput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Expecting one input item with `qualified_itinerary_items` array\nconst input = $input.first().json;\n\n// Safety: default to empty array if field missing or not an array\nconst list = Array.isArray(input.qualified_itinerary_items)\n  ? input.qualified_itinerary_items\n  : [];\n\n// Return each itinerary as its own item\n// Also keep context fields if needed; here, include rfp_id and id alongside each itinerary\nreturn list.map((it, idx) => ({\n  json: {\n    ...it\n  },\n  pairedItem: { item: 0 } // link back to the single source item\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2768,
+        592
+      ],
+      "id": "a979188c-8279-4115-a161-99746db2a441",
+      "name": "getListOfQualifiedItineraryItems"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        864
+      ],
+      "id": "90fef89a-0102-4712-8678-07d35915cf91",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "getHotelContext1": {
+      "ai_tool": [
+        [
+          {
+            "node": "HotelPlanner Proposal",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HotelPlanner Proposal": {
+      "main": [
+        [
+          {
+            "node": "updateSupabase5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getRelevantCities": {
+      "ai_tool": [
+        [
+          {
+            "node": "Itinerary Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Itinerary Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "HotelPlanner Proposal",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Itinerary Agent": {
+      "main": [
+        [
+          {
+            "node": "Evaluation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getRfpDetailFromDB": {
+      "main": [
+        [
+          {
+            "node": "getOpportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "qualification": {
+      "main": [
+        [
+          {
+            "node": "updateSupabase3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "updateSupabase7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Itinerary Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser4": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "HotelPlanner Proposal",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "getOpportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getOpportunity": {
+      "main": [
+        [
+          {
+            "node": "sfOpportunityIdExists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "updateSupabase6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "updateSupabase8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "setRoomTypeQuoteInput": {
+      "main": [
+        [
+          {
+            "node": "Call room_type_quotation_subworkflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSupabase": {
+      "main": [
+        [
+          {
+            "node": "setItineraryAgentInput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSupabase3": {
+      "main": [
+        [
+          {
+            "node": "updateSalesforce1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "getListOfQualifiedItineraryItems",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSalesforce": {
+      "main": [
+        [
+          {
+            "node": "setQualifierAgentInput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSalesforce1": {
+      "main": [
+        [
+          {
+            "node": "setRoomTypeQuoteInput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSupabase4": {
+      "main": [
+        [
+          {
+            "node": "updateSalesforce2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSalesforce2": {
+      "main": [
+        [
+          {
+            "node": "setProposalInput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "setProposalInput": {
+      "main": [
+        [
+          {
+            "node": "HotelPlanner Proposal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSupabase5": {
+      "main": [
+        [
+          {
+            "node": "updateSalesforce3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSalesforce3": {
+      "main": [
+        [
+          {
+            "node": "setAuditorInput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "setSubmittorInput": {
+      "main": [
+        [
+          {
+            "node": "Call 'multiproperty_hotelplanner_bid_submittor'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSupabase6": {
+      "main": [
+        [
+          {
+            "node": "updateSalesforce4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSalesforce5": {
+      "main": [
+        [
+          {
+            "node": "fifthRFP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSalesforce4": {
+      "main": [
+        [
+          {
+            "node": "updateSalesforce5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'multiproperty_hotelplanner_bid_submittor'": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fifthRFP": {
+      "main": [
+        [
+          {
+            "node": "Call human_evaluation_subworkflow2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSupabase7": {
+      "main": [
+        [
+          {
+            "node": "Call human_evaluation_subworkflow1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getHotelAvailability2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Auditor",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calculator1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Auditor",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getRates2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Auditor",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getHotelContext": {
+      "ai_tool": [
+        [
+          {
+            "node": "Auditor",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auditor": {
+      "main": [
+        [
+          {
+            "node": "updateSupabase9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Auditor",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "setSubmittorInput",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call human_evaluation_subworkflow3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "getRfpDetailFromDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSupabase8": {
+      "main": [
+        [
+          {
+            "node": "Call human_evaluation_subworkflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSalesforce6": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSupabase9": {
+      "main": [
+        [
+          {
+            "node": "updateSalesforce6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Auditor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sfOpportunityIdExists": {
+      "main": [
+        [
+          {
+            "node": "updateSupabase",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "setItineraryAgentInput": {
+      "main": [
+        [
+          {
+            "node": "Itinerary Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateSupabase1": {
+      "main": [
+        [
+          {
+            "node": "updateSalesforce",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "setQualifierAgentInput": {
+      "main": [
+        [
+          {
+            "node": "Call qualification_subworkflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call qualification_subworkflow": {
+      "main": [
+        [
+          {
+            "node": "qualification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call room_type_quotation_subworkflow": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "discountAndCommissionMarkup": {
+      "main": [
+        [
+          {
+            "node": "updateSupabase4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When fetching a dataset row": {
+      "main": [
+        [
+          {
+            "node": "setItineraryAgentInput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluation": {
+      "main": [
+        [
+          {
+            "node": "Evaluation1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "updateSupabase1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "discountAndCommissionMarkup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call get_average_discount": {
+      "main": [
+        [
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "setAuditorInput": {
+      "main": [
+        [
+          {
+            "node": "Auditor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getListOfQualifiedItineraryItems": {
+      "main": [
+        [
+          {
+            "node": "Call expedia_rate_storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        []
+      ]
+    },
+    "Call expedia_rate_storage": {
+      "main": [
+        [
+          {
+            "node": "Call get_average_discount",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true,
+    "executionTimeout": 3600
+  },
+  "versionId": "5d5b2642-0618-4299-bef9-c5f282b04b57",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1f94363f25e55dc987182757c536c5305765b4d0b34a34b8dcd7e2aef507441f"
+  },
+  "id": "PdfDKFTuowVYlqBj",
+  "tags": [
+    {
+      "createdAt": "2025-08-20T08:54:30.113Z",
+      "updatedAt": "2025-08-20T08:54:30.113Z",
+      "id": "547OhKBOeCRvnZJ9",
+      "name": "AI"
+    }
+  ]
+}

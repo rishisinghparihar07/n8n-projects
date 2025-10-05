@@ -1,0 +1,254 @@
+{
+  "name": "Webhook → Sheets Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "c4859a2e-7cdd-4e8d-97f5-876c6b658dad",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -48,
+        240
+      ],
+      "id": "852ac4cb-92ed-4328-a5b1-4255582123f0",
+      "name": "Webhook",
+      "webhookId": "c4859a2e-7cdd-4e8d-97f5-876c6b658dad"
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "dataFile",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        160,
+        240
+      ],
+      "id": "d2616408-270c-4e0b-ae1c-487654a3dd63",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3a3809b-90ee-4fad-aaba-081fe6a2e78e",
+              "name": "row_number",
+              "value": "={{ $json.row_number }}",
+              "type": "string"
+            },
+            {
+              "id": "0e4322e1-851c-4a0b-9b3d-746539095fd8",
+              "name": "Industry",
+              "value": "={{ $json.Industry }}",
+              "type": "string"
+            },
+            {
+              "id": "535d9a05-23b8-428d-b713-023d29f61bc7",
+              "name": "Venue Name",
+              "value": "={{ $json['Venue Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c5f7b9ef-81e1-45ba-bc57-eb0f3263aa8e",
+              "name": "URL",
+              "value": "={{ $json.URL }}",
+              "type": "string"
+            },
+            {
+              "id": "dd0f79f2-531c-4914-b582-08c68278ffbf",
+              "name": "Email Address",
+              "value": "={{ $json['Email Address'] }}",
+              "type": "string"
+            },
+            {
+              "id": "0e1118ab-c49f-4b65-ad0c-9534754fd2e4",
+              "name": "Address",
+              "value": "={{ $json.Address }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        368,
+        240
+      ],
+      "id": "13cb6405-211e-4d8c-9890-73e9d76628fc",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1HaaZEtk9zO_1EhlAbhU-fqEFFG6XB__PUL2hboCdbCE",
+          "mode": "list",
+          "cachedResultName": "Mining Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HaaZEtk9zO_1EhlAbhU-fqEFFG6XB__PUL2hboCdbCE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1HaaZEtk9zO_1EhlAbhU-fqEFFG6XB__PUL2hboCdbCE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.row_number }}",
+            "Industry": "={{ $json.Industry }}",
+            "Venue Name": "={{ $json['Venue Name'] }}",
+            "URL": "={{ $json.URL }}",
+            "Address": "={{ $json.Address }}",
+            "Email Address": "={{ $json['Email Address'] }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Industry",
+              "displayName": "Industry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Venue Name",
+              "displayName": "Venue Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        608,
+        240
+      ],
+      "id": "b60c058a-8e06-458b-a7f4-e310934dd506",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "7f588edb-a2ab-433f-901e-e7ffab289430",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1f94363f25e55dc987182757c536c5305765b4d0b34a34b8dcd7e2aef507441f"
+  },
+  "id": "2TpFjkGT6tEXLaUm",
+  "tags": [
+    {
+      "createdAt": "2025-08-22T18:44:19.053Z",
+      "updatedAt": "2025-08-22T18:44:19.053Z",
+      "id": "MIKNPOQuXXCZzsnZ",
+      "name": "Rishi"
+    }
+  ]
+}
