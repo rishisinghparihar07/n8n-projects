@@ -1,0 +1,2440 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Channel Activation Form",
+        "formDescription": "Use this form to request channel activation.\n\nPlease confirm:\n• Correct Property ID\n• All required channels selected\n• Client approval received\n\nOnce submitted, Processing takes up to 6 minutes.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "User Email",
+              "fieldType": "email",
+              "placeholder": "Enter your work email address",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Property ID",
+              "placeholder": "US000001",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Select Channels for Activation",
+              "fieldType": "checkbox",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "EventPipe"
+                  },
+                  {
+                    "option": "Site Search LLC"
+                  },
+                  {
+                    "option": "Road Rebel"
+                  },
+                  {
+                    "option": "HBC Events"
+                  },
+                  {
+                    "option": "Rated Travel"
+                  },
+                  {
+                    "option": "Tournament Housing Services"
+                  },
+                  {
+                    "option": "Total Event Services"
+                  },
+                  {
+                    "option": "CST"
+                  },
+                  {
+                    "option": "Road Concierge"
+                  },
+                  {
+                    "option": "Group Housing"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Start Channel Activation",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thanks — your channel activation request has been submitted successfully ✅ \n\nOur system is now routing it for processing. You'll be notified in slack once it's complete."
+            }
+          },
+          "customCss": "/* =========================================================\n   ATICA GLOBAL — Custom n8n Form Styling\n   Paste this into: Form node → Settings tab → Custom Form Styling\n   ========================================================= */\n\n/* Force the background to cover the FULL browser viewport, not just\n   the form element itself — fixes the \"white margins on desktop\" issue */\nhtml, body {\n  background: #FDF8F0 !important;\n  margin: 0 !important;\n  padding: 0 !important;\n  min-height: 100vh !important;\n  width: 100% !important;\n}\n\nbody {\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: center !important;\n  justify-content: center !important;\n  padding: 40px 20px !important;\n  box-sizing: border-box !important;\n  gap: 16px !important;\n}\n\n#n8n-form {\n  --font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif;\n\n  /* Brand palette */\n  --atica-navy: #1F3A5F;\n  --atica-navy-dark: #14263D;\n  --atica-gold: #E8A63D;\n  --atica-gold-dark: #D6922A;\n  --atica-cream: #FDF8F0;\n  --atica-blue-soft: #C7D6EA;\n  --atica-text: #1F2937;\n  --atica-border: #E3D9C6;\n\n  background: var(--atica-cream) !important;\n  font-family: var(--font-family) !important;\n  color: var(--atica-text) !important;\n  min-height: 100vh !important;\n  width: 100% !important;\n  position: relative;\n  overflow: visible;\n  box-sizing: border-box;\n}\n\n/* Decorative soft circles — fixed to the viewport so they stay\n   visible at the corners no matter how tall the form content gets */\n#n8n-form::before {\n  content: \"\";\n  position: fixed;\n  top: -160px;\n  left: -180px;\n  width: 420px;\n  height: 420px;\n  border-radius: 50%;\n  background: var(--atica-blue-soft);\n  opacity: 0.5;\n  z-index: 0;\n}\n\n#n8n-form::after {\n  content: \"\";\n  position: fixed;\n  bottom: -200px;\n  right: -200px;\n  width: 480px;\n  height: 480px;\n  border-radius: 50%;\n  background: var(--atica-blue-soft);\n  opacity: 0.35;\n  z-index: 0;\n}\n\n/* Card that wraps the whole form — wider + more breathing room for desktop */\n#n8n-form .n8n-form-container,\n#n8n-form .form-container,\n#n8n-form form {\n  background: #FFFFFF !important;\n  border-radius: 20px !important;\n  box-shadow: 0 16px 48px rgba(31, 58, 95, 0.14) !important;\n  border: 1px solid var(--atica-border) !important;\n  padding: 56px 60px !important;\n  width: 100% !important;\n  max-width: 1100px !important;\n  margin: 64px auto !important;\n  position: relative;\n  z-index: 1;\n  box-sizing: border-box;\n}\n\n@media (min-width: 1024px) {\n  #n8n-form .n8n-form-container,\n  #n8n-form .form-container,\n  #n8n-form form {\n    max-width: 1240px !important;\n    padding: 68px 88px !important;\n    margin: 80px auto !important;\n  }\n}\n\n/* Header / title — h1 for the form title, h2 for n8n's default\n   completion-screen heading (\"Form Submitted\") */\n#n8n-form h1,\n#n8n-form h2,\n#n8n-form .form-header,\n#n8n-form .form-title {\n  color: var(--atica-navy) !important;\n  font-weight: 700 !important;\n  font-size: 36px !important;\n  letter-spacing: 0.2px;\n  margin-bottom: 10px !important;\n}\n\n/* Add a little gold underline accent below the title */\n#n8n-form h1::after,\n#n8n-form h2::after,\n#n8n-form .form-title::after {\n  content: \"\";\n  display: block;\n  width: 72px;\n  height: 5px;\n  background: var(--atica-gold);\n  border-radius: 4px;\n  margin: 16px auto 8px;\n}\n\n/* =========================================================\n   COMPLETION SCREEN — confirmed to render OUTSIDE #n8n-form,\n   so it needs unscoped rules (not #n8n-form h2) to be reached.\n   This targets any h2/p at the body level directly.\n   ========================================================= */\nbody h2 {\n  color: #1F3A5F !important;\n  font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif !important;\n  font-weight: 700 !important;\n  font-size: 30px !important;\n  text-align: center !important;\n  letter-spacing: 0.2px !important;\n  margin: 0 0 18px !important;\n}\n\nbody h2::after {\n  content: \"\";\n  display: block;\n  width: 64px;\n  height: 5px;\n  background: #E8A63D !important;\n  border-radius: 4px;\n  margin: 14px auto 0;\n}\n\nbody h2 ~ p {\n  color: #55606E !important;\n  font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif !important;\n  font-size: 16px !important;\n  line-height: 1.75 !important;\n  text-align: center !important;\n  max-width: 460px !important;\n  margin: 0 auto !important;\n}\n\nbody:has(h2) > div {\n  padding: 48px 56px !important;\n}\n#n8n-form .form-description,\n#n8n-form p {\n  color: #55606E !important;\n  font-size: 15.5px !important;\n  line-height: 1.7 !important;\n  text-align: left !important;\n}\n\n/* If the description uses real HTML (recommended), style it like a\n   clean website checklist instead of plain wrapped text */\n#n8n-form .form-description strong,\n#n8n-form p strong {\n  color: var(--atica-navy) !important;\n  font-size: 15.5px !important;\n  display: block;\n  margin: 18px 0 8px !important;\n}\n\n#n8n-form .form-description ul,\n#n8n-form ul {\n  list-style: none !important;\n  margin: 0 0 20px 0 !important;\n  padding: 0 !important;\n  columns: 2 !important;\n  column-gap: 32px !important;\n}\n\n#n8n-form .form-description li,\n#n8n-form li {\n  position: relative;\n  padding-left: 20px !important;\n  margin-bottom: 8px !important;\n  color: #55606E !important;\n  font-size: 14.5px !important;\n  line-height: 1.5 !important;\n  break-inside: avoid;\n}\n\n#n8n-form .form-description li::before,\n#n8n-form li::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 8px;\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: var(--atica-gold);\n}\n\n/* Field labels */\n#n8n-form label,\n#n8n-form .label,\n#n8n-form .form-input-label {\n  color: var(--atica-navy) !important;\n  font-weight: 600 !important;\n  font-size: 14px !important;\n  margin-bottom: 6px !important;\n}\n\n/* Required-field asterisk */\n#n8n-form .form-required-asterisk,\n#n8n-form .required {\n  color: var(--atica-gold-dark) !important;\n}\n\n/* Text / email / number inputs, textareas, dropdowns */\n#n8n-form input[type=\"text\"],\n#n8n-form input[type=\"email\"],\n#n8n-form input[type=\"number\"],\n#n8n-form input[type=\"tel\"],\n#n8n-form textarea,\n#n8n-form select,\n#n8n-form .form-input {\n  background: #FBFBFA !important;\n  border: 1.5px solid var(--atica-border) !important;\n  border-radius: 10px !important;\n  padding: 12px 14px !important;\n  font-size: 14.5px !important;\n  color: var(--atica-text) !important;\n  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;\n  width: 100% !important;\n}\n\n#n8n-form input:focus,\n#n8n-form textarea:focus,\n#n8n-form select:focus {\n  outline: none !important;\n  border-color: var(--atica-navy) !important;\n  box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.12) !important;\n}\n\n#n8n-form ::placeholder {\n  color: #A8AFB8 !important;\n}\n\n/* Checkboxes and radio buttons */\n#n8n-form input[type=\"checkbox\"],\n#n8n-form input[type=\"radio\"] {\n  accent-color: var(--atica-navy) !important;\n  width: 17px !important;\n  height: 17px !important;\n  cursor: pointer;\n}\n\n#n8n-form .form-checkbox-input-container,\n#n8n-form .form-radio-input-container,\n#n8n-form .checkbox-container,\n#n8n-form .radio-container {\n  background: #FBFBFA !important;\n  border: 1.5px solid var(--atica-border) !important;\n  border-radius: 10px !important;\n  padding: 10px 14px !important;\n  margin-bottom: 8px !important;\n  transition: border-color 0.2s ease, background 0.2s ease !important;\n}\n\n#n8n-form .form-checkbox-input-container:hover,\n#n8n-form .form-radio-input-container:hover {\n  border-color: var(--atica-gold) !important;\n  background: #FFFBF3 !important;\n}\n\n/* Submit button */\n#n8n-form button[type=\"submit\"],\n#n8n-form .submit-button,\n#n8n-form .button {\n  background: var(--atica-navy) !important;\n  color: #FFFFFF !important;\n  border: none !important;\n  border-radius: 10px !important;\n  padding: 13px 28px !important;\n  font-weight: 600 !important;\n  font-size: 15px !important;\n  letter-spacing: 0.3px;\n  cursor: pointer !important;\n  transition: background 0.2s ease, transform 0.15s ease !important;\n  box-shadow: 0 6px 16px rgba(31, 58, 95, 0.25) !important;\n}\n\n#n8n-form button[type=\"submit\"]:hover {\n  background: var(--atica-navy-dark) !important;\n  transform: translateY(-1px);\n}\n\n#n8n-form button[type=\"submit\"]:active {\n  transform: translateY(0);\n}\n\n/* Progress bar (multi-step forms) */\n#n8n-form .progress-bar,\n#n8n-form .form-progress {\n  background: var(--atica-blue-soft) !important;\n}\n#n8n-form .progress-bar-inner,\n#n8n-form .form-progress-inner {\n  background: var(--atica-gold) !important;\n}\n\n/* Error / validation text */\n#n8n-form .form-error,\n#n8n-form .error-message {\n  color: #C0392B !important;\n  font-size: 13px !important;\n}\n\n/* Footer \"powered by n8n\" — keep subtle */\n#n8n-form .powered-by,\n#n8n-form footer {\n  color: #A8AFB8 !important;\n  font-size: 12px !important;\n}\n\n/* =========================================================\n   Completion / \"Form Submitted\" screen — style it to match\n   the main card instead of the plain default box\n   ========================================================= */\n#n8n-form .form-submitted-container,\n#n8n-form .completion-page,\n#n8n-form .form-response-container {\n  background: #FFFFFF !important;\n  border-radius: 20px !important;\n  box-shadow: 0 16px 48px rgba(31, 58, 95, 0.14) !important;\n  border: 1px solid var(--atica-border) !important;\n  max-width: 1100px !important;\n  margin: 40px auto !important;\n  padding: 48px !important;\n  box-sizing: border-box;\n  position: relative;\n  z-index: 1;\n}\n\n/* =========================================================\n   UNSCOPED FALLBACK — the completion screen sometimes renders\n   as a fresh top-level element (outside #n8n-form), so the\n   rules above may not reach it. These broader selectors catch\n   it by partial class/id match, regardless of nesting, and\n   apply the same brand look to the heading and message text.\n   ========================================================= */\n[class*=\"completed\" i] h1,\n[class*=\"completed\" i] h2,\n[class*=\"submitted\" i] h1,\n[class*=\"submitted\" i] h2,\n[id*=\"completed\" i] h1,\n[id*=\"completed\" i] h2,\nbody > div:only-child h1,\nbody > div:only-child h2 {\n  color: #1F3A5F !important;\n  font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif !important;\n  font-weight: 700 !important;\n  font-size: 28px !important;\n  text-align: center !important;\n}\n\n[class*=\"completed\" i] p,\n[class*=\"submitted\" i] p,\n[id*=\"completed\" i] p,\nbody > div:only-child p {\n  color: #55606E !important;\n  font-family: 'Poppins', 'Segoe UI', -apple-system, sans-serif !important;\n  font-size: 15.5px !important;\n  line-height: 1.7 !important;\n  text-align: center !important;\n  max-width: 480px !important;\n  margin: 0 auto !important;\n}\n\n/* Responsive tweak */\n@media (max-width: 640px) {\n  #n8n-form .n8n-form-container,\n  #n8n-form .form-container,\n  #n8n-form form {\n    padding: 32px 22px !important;\n    margin: 20px 14px !important;\n    border-radius: 16px !important;\n  }\n}\n\n/* =========================================================\n   EXPERIMENTAL — 2-column layout for the \"Select Channels\"\n   checkbox group, so 12 options don't stack into one long\n   vertical list. Uses :has() to find the checkbox group's\n   wrapping element without needing to know its exact class\n   name. Needs Chrome/Edge/Safari (all support :has()).\n   If this doesn't render correctly on your form, or checkboxes\n   look overlapped/misaligned, just delete this whole block —\n   nothing above it depends on it.\n   ========================================================= */\n@media (min-width: 640px) {\n  #n8n-form form > div:has(input[type=\"checkbox\"]),\n  #n8n-form fieldset:has(input[type=\"checkbox\"]) {\n    display: grid !important;\n    grid-template-columns: repeat(2, 1fr) !important;\n    column-gap: 28px !important;\n    row-gap: 2px !important;\n    align-items: start !important;\n  }\n}"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -4192,
+        -656
+      ],
+      "id": "c232c546-2ce4-4652-a85a-e41d1367c485",
+      "name": "On form submission1",
+      "webhookId": "7aa93dee-ef52-49de-b73c-435580f434c3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const formData = $(\"On form submission1\").first().json;\n\nconst email = String(formData[\"User Email\"] || \"\")\n  .trim()\n  .toLowerCase();\n\nconst propertyId = String(formData[\"Property ID\"] || \"\")\n  .trim()\n  .toUpperCase();\n\nconst output = [];\n\n// Get selected channels\nconst channels =\n  formData[\"Select Channels for Activation\"] || [];\n\n// Create one item per channel\nfor (const channel of channels) {\n  output.push({\n    json: {\n      \"User Email\": email,\n      \"Property ID\": propertyId,\n      \"Channel to Activate\": channel,\n      \"submittedAt\": formData[\"submittedAt\"],\n      \"formMode\": formData[\"formMode\"]\n    }\n  });\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3072,
+        -560
+      ],
+      "id": "64cc6923-0b4b-498f-88cd-c20df8ce014b",
+      "name": "Correct User Email format"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ",
+          "mode": "list",
+          "cachedResultName": "CHANNEL CREATION REQUEST FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 195843123,
+          "mode": "list",
+          "cachedResultName": "Channel Activation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit#gid=195843123"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "submission_date": "={{ $now.toISODate() }}",
+            "submission_timestamp": "={{ $now }}",
+            "submission_id": "={{ $execution.id }}",
+            "user_email": "={{ $json['User Email'] }}"
+          },
+          "matchingColumns": [
+            "submission_id"
+          ],
+          "schema": [
+            {
+              "id": "submission_date",
+              "displayName": "submission_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "submission_timestamp",
+              "displayName": "submission_timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "user_email",
+              "displayName": "user_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "submission_id",
+              "displayName": "submission_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3968,
+        -656
+      ],
+      "id": "f5b850a8-b3fc-479c-8dbf-b88f508b5cb7",
+      "name": "Log Submission (Daily Tracker)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ",
+          "mode": "list",
+          "cachedResultName": "CHANNEL CREATION REQUEST FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 195843123,
+          "mode": "list",
+          "cachedResultName": "Channel Activation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit#gid=195843123"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "submission_date",
+              "lookupValue": "={{ $now.toISODate() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3744,
+        -656
+      ],
+      "id": "f4d45244-0036-4ffc-ab7b-6eb9a0858331",
+      "name": "Get Today's Submission Count",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n      submissionCount: $items(\"Get Today's Submission Count\").length\n  }\n  }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3520,
+        -656
+      ],
+      "id": "41f1c1ed-3a70-4c99-9e6f-8e7dc1908cf0",
+      "name": "Calculate Submission Count"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b14c9ca8-4cc9-4425-b7cc-6eef44297773",
+              "leftValue": "={{$json.submissionCount}}",
+              "rightValue": 10,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -3296,
+        -656
+      ],
+      "id": "7f28f3b5-3cb7-4816-a0dd-4659996b2b48",
+      "name": "Check Daily Limit"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C05EW3GPKHD",
+          "mode": "list",
+          "cachedResultName": "onboarding-channel"
+        },
+        "text": "=⚠️ *New Channels Activation Tool* – Daily Limit Reached\n\nHey <!subteam^S065PV2F4P2>,\nThe daily submission limit for the Channel Activation Tool has been reached.\n\nNo additional files can be processed today.  \n\nYou may resume uploads at 12:00 AM tomorrow.\nCC: <@U07A9PQ41S9>",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -2624,
+        -752
+      ],
+      "id": "88db01f0-77a3-4bb8-85b3-26270b11fcf9",
+      "name": "Alert: Daily Limit Reached",
+      "webhookId": "2933105d-07b3-4347-9409-33783ca3847d",
+      "executeOnce": true,
+      "credentials": {
+        "slackApi": {
+          "id": "D9fjas7lNgiAldYb",
+          "name": "Atica SlackBot User OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ",
+          "mode": "list",
+          "cachedResultName": "CHANNEL CREATION REQUEST FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 64341339,
+          "mode": "list",
+          "cachedResultName": "Channnel Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit#gid=64341339"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "UUID": "={{ $json.property_name }}|{{ $('Correct User Email format').item.json['Channel to Activate'] }}",
+            "Property ID": "={{ $('Correct User Email format').item.json['Property ID'] }}",
+            "Timestamp": "={{ $('Correct User Email format').item.json.submittedAt }}",
+            "User Email": "={{ $('Correct User Email format').item.json['User Email'] }}",
+            "Property Name": "={{ $json.property_name }}",
+            "Property Address": "={{ $json.addressinfo_postaladdress.replace(/^\"|\"$/g, '') }}",
+            "Ops POC": "={{ $json.reactive_sales_associate }}",
+            "Sales POC": "={{ $json.sales_poc }}",
+            "ASM": "={{ $json.sales_manager }}",
+            "Property Sales Alies": "={{ $json.sales_alias_email }}",
+            "Channel to Activate": "={{ $('Correct User Email format').item.json['Channel to Activate'] }}",
+            "isReactiveEnabled": "={{ $json.is_reactiveenabled }}",
+            "isProactiveEnabled": "={{ $json.is_proactiveenabled }}",
+            "Total Channels to Activate": "={{ $('On form submission1').item.json['Select Channels for Activation'].join(', ') }}"
+          },
+          "matchingColumns": [
+            "UUID"
+          ],
+          "schema": [
+            {
+              "id": "UUID",
+              "displayName": "UUID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Property ID",
+              "displayName": "Property ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Property Name",
+              "displayName": "Property Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Property Address",
+              "displayName": "Property Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Channels to Activate",
+              "displayName": "Total Channels to Activate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ops POC",
+              "displayName": "Ops POC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Sales POC",
+              "displayName": "Sales POC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ASM",
+              "displayName": "ASM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Property Sales Alies",
+              "displayName": "Property Sales Alies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "isReactiveEnabled",
+              "displayName": "isReactiveEnabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "isProactiveEnabled",
+              "displayName": "isProactiveEnabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Channel to Activate",
+              "displayName": "Channel to Activate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "gmail_message_id",
+              "displayName": "gmail_message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mail_body",
+              "displayName": "mail_body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Original Slack ID",
+              "displayName": "Original Slack ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "New Slack ID",
+              "displayName": "New Slack ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2368,
+        -560
+      ],
+      "id": "5beff791-71db-4bc9-b844-efb36fb076ac",
+      "name": "Insert Data into Master Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ",
+          "mode": "list",
+          "cachedResultName": "CHANNEL CREATION REQUEST FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 64341339,
+          "mode": "list",
+          "cachedResultName": "Channnel Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit#gid=64341339"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -4192,
+        592
+      ],
+      "id": "76d161db-0065-4d6e-b447-7fcf8fae11b3",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "8agSf4Mbz0vgQC3c",
+          "name": "Google Sheets trigger - alerts@aticaglobal"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 1,
+        "simple": false,
+        "filters": {
+          "q": "=\"{{ $('Add Final Field Items').item.json.temp_uuid }}\""
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -736,
+        608
+      ],
+      "id": "09a4162e-926c-4761-bc30-d7fe0177e414",
+      "name": "getMessageId",
+      "webhookId": "2dbae6b4-577f-4b9a-b90c-2acf12ddcbfb",
+      "alwaysOutputData": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "D9z5qIafbVwIbbKD",
+          "name": "Gmail account - snapshot@atica.app"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -992,
+        608
+      ],
+      "id": "55e37464-4fd2-4662-bbec-aa8153bdb02c",
+      "name": "Wait",
+      "webhookId": "11af7508-d771-4d0e-b770-3b00476df5c6"
+    },
+    {
+      "parameters": {
+        "from": "={{ $json.from }}",
+        "to": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "html": "=<p>Hello Team,</p>\n\n<p>I hope you are doing well.</p>\n\n<p>\nWe would like to request the creation and setup of an account for the following property on\n<strong>{{ $json.channel_name }}</strong>.\n</p>\n\n<h3>Property Details</h3>\n\n<table style=\"border-collapse: collapse; width: 100%;\">\n  <tr>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\"><strong>Property Name</strong></td>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\">{{ $json.property_name }}</td>\n  </tr>\n  <tr>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\"><strong>Property Address</strong></td>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\">{{ $json.property_address }}</td>\n  </tr>\n  <tr>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\"><strong>Property Email</strong></td>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\">{{ $('Correct Email Mapping').item.json.userEmail }}</td>\n  </tr>\n  <tr>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\"><strong>Username</strong></td>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\">{{ $('Correct Email Mapping').item.json.asmName }}</td>\n  </tr>\n   <tr>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\"><strong>Job Title</strong></td>\n    <td style=\"padding: 6px; border: 1px solid #ddd;\">Sales Manager</td>\n  </tr>\n</table>\n\n<p>\nKindly proceed with the account creation and configuration process.\n</p>\n\n<p>\nShould you require any additional information or documentation from our side,\nplease let us know.\n</p>\n\n<p>\nWe would appreciate confirmation once the account has been successfully created and activated.\n</p>\n\n<p>\nThank you for your support and assistance.\n</p>\n\n<br>\n\n<p>\nBest Regards,<br>\n<strong>{{ $('Correct Email Mapping').item.json.asmName }}</strong><br>\n<strong>{{ $json.property_name }}</strong>\n</p>\n\n<div style=\"display:none;color:#ffffff;font-size:1px;\">\n{{ $json.temp_uuid }}\n</div>",
+        "additionalOptions": {
+          "cc": "={{ $('Meta Data').item.json['Ops POC'] }}, {{ $('Meta Data').item.json.ASM }}, reactive@aticaglobal.com"
+        }
+      },
+      "type": "n8n-nodes-resend.resend",
+      "typeVersion": 1,
+      "position": [
+        -1216,
+        608
+      ],
+      "id": "d69bcb63-1e9f-4787-ac05-e377ef64cb81",
+      "name": "Send an email",
+      "webhookId": "7e3177f8-eebd-4dda-a482-fc87163334ab",
+      "credentials": {
+        "resendApi": {
+          "id": "GqRoOmTFsu1vRXWF",
+          "name": "Atica Resend account dev n8n foundry"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ae8696b9-2124-44a6-8bb8-16f2d9d3d2e9",
+              "name": "UUID",
+              "value": "={{ $json.UUID }}",
+              "type": "string"
+            },
+            {
+              "id": "139d5026-dffc-4f1f-871f-9bb98c077c31",
+              "name": "User Email",
+              "value": "={{ $json['User Email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f0ff851f-73db-4a28-b879-96121cca7a79",
+              "name": "Property Name",
+              "value": "={{ $json['Property Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "37845c0e-29da-41b4-8218-9988cfd81152",
+              "name": "Total Channels to Activate",
+              "value": "={{ $json[\"Total Channels to Activate\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "892f5bdc-f8b6-4426-8fb4-2e4d4b115bed",
+              "name": "Channel to Activate",
+              "value": "={{ $json['Channel to Activate'] }}",
+              "type": "string"
+            },
+            {
+              "id": "1b21fb29-e25d-49f9-9f55-9005c6b13f90",
+              "name": "Property ID",
+              "value": "={{ $json['Property ID'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f77b5c78-cc71-4184-a6f5-963aa8ee8c33",
+              "name": "Ops POC",
+              "value": "={{ $json['Ops POC'] }}",
+              "type": "string"
+            },
+            {
+              "id": "829e40f5-68d8-40b3-8f60-ceca0d295600",
+              "name": "ASM",
+              "value": "={{ $json.ASM }}",
+              "type": "string"
+            },
+            {
+              "id": "f40e831d-82e5-4c9f-8837-a69bf73e7dd5",
+              "name": "Property Sales Alies",
+              "value": "={{ $json['Property Sales Alies'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8af90fae-1a3c-4990-9965-6285a21221e9",
+              "name": "Status",
+              "value": "={{ $json.Status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3920,
+        592
+      ],
+      "id": "591cf47d-862f-4951-89e4-b60daecabbac",
+      "name": "Meta Data"
+    },
+    {
+      "parameters": {
+        "url": "=http://api.aticastays.com/api/v1/user-atica/user/{{ $('Loop Over Items').item.json['Ops POC'] }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2064,
+        240
+      ],
+      "id": "9b9a5f40-5f9f-4910-b7f5-31f577bf0966",
+      "name": "Get Ops POC slack ID",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IHhwAprfLOrqEqWu",
+          "name": "Atica Core Services header auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=http://api.aticastays.com/api/v1/user-atica/user/{{ $('Loop Over Items').item.json.ASM }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -1792,
+        240
+      ],
+      "id": "0b930c5f-700f-43fc-b6f6-bed4936f4784",
+      "name": "Get ASM slack ID",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IHhwAprfLOrqEqWu",
+          "name": "Atica Core Services header auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=http://api.aticastays.com/api/v1/user-atica/user/{{ $('Get Ops POC slack ID').item.json.info.managerEmail }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -1536,
+        240
+      ],
+      "id": "2f5d84c1-b65d-4a3f-92b4-b50a73ff1fba",
+      "name": "Get Ops Manager Slack ID",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IHhwAprfLOrqEqWu",
+          "name": "Atica Core Services header auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -3136,
+        592
+      ],
+      "id": "0d81644a-107e-4bd6-8890-af1a5deee83b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nreturn items.map(item => {\n\n    const cols = item.json.data.cols;\n    const row = item.json.data.rows[0];\n\n    const output = {};\n\n    cols.forEach((col, index) => {\n        output[col.name] = row[index];\n    });\n\n    return {\n        json: {\n            ...output,\n            ...item.pairedItem.json\n        }\n    };\n\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2624,
+        -560
+      ],
+      "id": "062b74cf-dd18-4336-aa12-ffc1733af177",
+      "name": "Pair Item"
+    },
+    {
+      "parameters": {
+        "url": "=http://api.aticastays.com/api/v1/user-atica/user/{{ $('On form submission1').item.json['User Email'] }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -3072,
+        -752
+      ],
+      "id": "f395b685-9b56-457d-981c-d5e801c7352f",
+      "name": "Get user slack ID",
+      "alwaysOutputData": false,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IHhwAprfLOrqEqWu",
+          "name": "Atica Core Services header auth"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2848,
+        -752
+      ],
+      "id": "98b4850f-12e0-4a02-bb0d-dbe9fe2a5073",
+      "name": "Get Slack ID"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "84f714ad-6035-4469-b56d-a2b3a5d45143",
+              "leftValue": "={{ $('Meta Data').item.json.Status }}",
+              "rightValue": "In Progress",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -3664,
+        592
+      ],
+      "id": "93359e62-faec-4c0b-93e0-6b48c1626315",
+      "name": "Check lead status"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Meta Data').item.json['Property Name'] }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "empty",
+                      "singleValue": true
+                    },
+                    "id": "e6e894a7-d739-454d-97a1-3c4f130b8fe6"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f5a30d38-8a45-4348-8230-ea4fd7da2b7e",
+                    "leftValue": "={{ $('Meta Data').item.json.Status }}",
+                    "rightValue": "Success",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEquals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -3392,
+        592
+      ],
+      "id": "dd5b2a22-cf9a-4549-964d-ccb631f606c8",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ",
+          "mode": "list",
+          "cachedResultName": "CHANNEL CREATION REQUEST FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 256544502,
+          "mode": "list",
+          "cachedResultName": "Channels POC Details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit#gid=256544502"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Channel Name",
+              "lookupValue": "={{ $('Loop Over Items').item.json['Channel to Activate'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2624,
+        608
+      ],
+      "id": "3b21b7ac-0f21-44f8-9444-8dded2007e99",
+      "name": "Get Channel Poc Details",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "04c74501-59b5-4b35-a56c-7afce9b71120",
+              "name": "Channel Exists",
+              "value": "={{ $json['Channel Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f56ef9ff-9977-4a75-aa4b-3da70aaf8cfd",
+              "name": "Channel POC",
+              "value": "={{ $json['Channel POC Email address/Contact No.'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2352,
+        608
+      ],
+      "id": "82f48e37-5415-4b88-81b8-82640a7da538",
+      "name": "Map Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9951a679-04ce-4988-93e9-f183093494b9",
+              "leftValue": "={{ $json['Channel Exists'] }}",
+              "rightValue": "={{null}}",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2144,
+        608
+      ],
+      "id": "b3e1ce14-71ad-412f-8e70-12e0e57801e8",
+      "name": "If channel exists"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ",
+          "mode": "list",
+          "cachedResultName": "CHANNEL CREATION REQUEST FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 64341339,
+          "mode": "list",
+          "cachedResultName": "Channnel Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit#gid=64341339"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "UUID": "={{ $('Meta Data').item.json.UUID }}",
+            "Status": "In Progress"
+          },
+          "matchingColumns": [
+            "UUID"
+          ],
+          "schema": [
+            {
+              "id": "UUID",
+              "displayName": "UUID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property ID",
+              "displayName": "Property ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Name",
+              "displayName": "Property Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Address",
+              "displayName": "Property Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total Channels to Activate",
+              "displayName": "Total Channels to Activate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ops POC",
+              "displayName": "Ops POC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sales POC",
+              "displayName": "Sales POC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ASM",
+              "displayName": "ASM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Sales Alies",
+              "displayName": "Property Sales Alies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isReactiveEnabled",
+              "displayName": "isReactiveEnabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isProactiveEnabled",
+              "displayName": "isProactiveEnabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Channel to Activate",
+              "displayName": "Channel to Activate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gmail_message_id",
+              "displayName": "gmail_message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mail_body",
+              "displayName": "mail_body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Original Slack ID",
+              "displayName": "Original Slack ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "New Slack ID",
+              "displayName": "New Slack ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1888,
+        608
+      ],
+      "id": "636609a4-5578-407f-b651-13552baadebf",
+      "name": "Update status to \"Inprogress\"",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const propertyCode = $('Loop Over Items').first().json['Property ID'];\nconst channel = $('Loop Over Items').first().json['Channel to Activate'];\nconst opsPocEmail = $('Loop Over Items').first().json['Ops POC'];\nconst asmEmail = $('Loop Over Items').first().json.ASM;\n\n// Channel-wise email formats\nconst emailFormats = {\n  \"EventPipe\": \"reactive+{property-code}+ep@aticaglobal.com\",\n  \"Site Search LLC\": \"{property-code}@res-mail.co\",\n  \"Gameday LGX\": \"{property-code}@res-mail.co\",\n  \"Road Rebel\": \"{property-code}@res-mail.co\",\n  \"HBC Events\": \"{property-code}.mail@aticastays.com\",\n  \"Tournament Office\": \"{property-code}.mail@aticastays.com\",\n  \"Rated Travel\": \"{property-code}.mail@aticastays.com\",\n  \"Tournament Housing Services\": \"{property-code}.mail@aticastays.com\",\n  \"Total Event Services\": \"{property-code}.mail@aticastays.com\",\n  \"CST\": \"{property-code}.mail@aticastays.com\",\n  \"Road Concierge\": \"{property-code}.mail@aticastays.com\",\n  \"Group Housing\": \"{property-code}.mail@aticastays.com\",\n  \"Eventective (Meeting Space)\": \"{property-code}.mail@aticastays.com\",\n  \"Meeting Planner\": \"{property-code}.mail@aticastays.com\"\n};\n\n// Generate email\nconst emailTemplate = emailFormats[channel];\n\nif (!emailTemplate) {\n  throw new Error(`No email format configured for channel: ${channel}`);\n}\n\nconst userEmail = emailTemplate.replace(\n  \"{property-code}\",\n  propertyCode\n);\n\n// Ops POC Name\nconst opsPocName = opsPocEmail\n  .split(\"@\")[0]\n  .split(\".\")\n  .map(word =>\n    word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()\n  )\n  .join(\" \");\n\n// ASM Name\nconst asmName = asmEmail\n  .split(\"@\")[0]\n  .split(\".\")\n  .map(word =>\n    word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()\n  )\n  .join(\" \");\n\nreturn [{\n  json: {\n    userEmail,\n    opsPocName,\n    asmName\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1664,
+        608
+      ],
+      "id": "b04a3dde-25e1-4851-93bb-3c7c557b8b30",
+      "name": "Correct Email Mapping"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a3c968cd-28cb-4278-948c-8b48e14e667b",
+              "name": "from",
+              "value": "={{ $('Loop Over Items').item.json['Property Sales Alies'] }}",
+              "type": "string"
+            },
+            {
+              "id": "ccb5f465-ffbe-4738-a536-741b0a87d165",
+              "name": "to",
+              "value": "={{ $('Map Fields').item.json['Channel POC'] }}",
+              "type": "string"
+            },
+            {
+              "id": "76111165-2ca3-4343-bddc-a6a83347bb84",
+              "name": "channel_name",
+              "value": "={{ $('Loop Over Items').item.json['Channel to Activate'] }}",
+              "type": "string"
+            },
+            {
+              "id": "3bd8d8d6-afb6-4e09-80ca-2651ff238dcc",
+              "name": "property_name",
+              "value": "={{ $('Loop Over Items').item.json['Property Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "03db55e2-ae8e-4512-8a1c-2626fee9d58c",
+              "name": "property_address",
+              "value": "={{ $('Google Sheets Trigger').item.json['Property Address'] }}",
+              "type": "string"
+            },
+            {
+              "id": "6950df42-0624-40e5-bb1e-62f3e19197cd",
+              "name": "temp_uuid",
+              "value": "={{ $execution.id }}-{{ $now.toMillis() }}-{{ $workflow.id }}",
+              "type": "string"
+            },
+            {
+              "id": "397c53bf-4b28-4630-88ff-2ab3bdf183ae",
+              "name": "subject",
+              "value": "=Account Creation Request | {{ $('Loop Over Items').item.json['Property Name'] }} | {{ $('Loop Over Items').item.json['Channel to Activate'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1440,
+        608
+      ],
+      "id": "737a3db6-b23d-40f9-ae43-8533ab521d8c",
+      "name": "Add Final Field Items"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ",
+          "mode": "list",
+          "cachedResultName": "CHANNEL CREATION REQUEST FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 64341339,
+          "mode": "list",
+          "cachedResultName": "Channnel Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit#gid=64341339"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "UUID": "={{ $('Google Sheets Trigger').item.json.UUID }}",
+            "Status": "Success",
+            "gmail_message_id": "={{ $json.messageId }}",
+            "mail_body": "={{ $json.text }}",
+            "Timestamp": "={{ $('Google Sheets Trigger').item.json.Timestamp }}",
+            "User Email": "={{ $('Loop Over Items').item.json['User Email'] }}",
+            "Property ID": "={{ $('Loop Over Items').item.json['Property ID'] }}",
+            "Property Name": "={{ $('Loop Over Items').item.json['Property Name'] }}",
+            "Property Address": "={{ $('Google Sheets Trigger').item.json['Property Address'] }}",
+            "Ops POC": "={{ $('Loop Over Items').item.json['Ops POC'] }}",
+            "ASM": "={{ $('Loop Over Items').item.json.ASM }}",
+            "Property Sales Alies": "={{ $('Loop Over Items').item.json['Property Sales Alies'] }}",
+            "Total Channels to Activate": "={{ $('Loop Over Items').item.json['Total Channels to Activate'] }}"
+          },
+          "matchingColumns": [
+            "UUID"
+          ],
+          "schema": [
+            {
+              "id": "UUID",
+              "displayName": "UUID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property ID",
+              "displayName": "Property ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Name",
+              "displayName": "Property Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Address",
+              "displayName": "Property Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total Channels to Activate",
+              "displayName": "Total Channels to Activate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ops POC",
+              "displayName": "Ops POC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sales POC",
+              "displayName": "Sales POC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ASM",
+              "displayName": "ASM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Sales Alies",
+              "displayName": "Property Sales Alies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isReactiveEnabled",
+              "displayName": "isReactiveEnabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isProactiveEnabled",
+              "displayName": "isProactiveEnabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Channel to Activate",
+              "displayName": "Channel to Activate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gmail_message_id",
+              "displayName": "gmail_message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mail_body",
+              "displayName": "mail_body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Original Slack ID",
+              "displayName": "Original Slack ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "New Slack ID",
+              "displayName": "New Slack ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -112,
+        608
+      ],
+      "id": "4b8d115b-46d0-4ab4-912f-fb8553925887",
+      "name": "Update Final data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ed5527b6-48d6-4577-9741-a5e9408b972f",
+              "leftValue": "={{ $json.messageId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -464,
+        608
+      ],
+      "id": "72c6fa88-9db2-4f0c-8b24-184f1a3af51a",
+      "name": "If messsage_id exists"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst first = items[0].json;\n\nconst channels = items.map(item => item.json[\"Channel to Activate\"]);\n\nreturn [\n  {\n    json: {\n      ...first,\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2896,
+        240
+      ],
+      "id": "d71db47a-2ec1-432a-a00f-1461b3a98ed4",
+      "name": "Convert multiple items into single"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ",
+          "mode": "list",
+          "cachedResultName": "CHANNEL CREATION REQUEST FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1673658219,
+          "mode": "list",
+          "cachedResultName": "Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit#gid=1673658219"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "property_id",
+              "lookupValue": "={{ $json['Property ID'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2624,
+        240
+      ],
+      "id": "02b991d0-a294-4096-9b95-69230874230d",
+      "name": "Check if property exists on original alert logs",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "04c74501-59b5-4b35-a56c-7afce9b71120",
+              "name": "Property Exists",
+              "value": "={{ $json.property_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2352,
+        240
+      ],
+      "id": "c12150dd-752d-4284-99f4-c8847bda8866",
+      "name": "Map field items"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C05EW3GPKHD",
+          "mode": "list",
+          "cachedResultName": "onboarding-channel"
+        },
+        "text": "=✅ *Channel Creation Request Initiated*\n\nThe initial channel creation email has been sent successfully for all requested channels.\n\n*Property Name:* {{ $('Loop Over Items').item.json['Property Name'] }}\n*Property ID:* {{ $('Loop Over Items').item.json['Property ID'] }}\n*Channels Requested:* {{ $('Convert multiple items into single').item.json['Total Channels to Activate'] }}\n\n*Stakeholders (CC'd in Email)*\nOps POC: <@{{ $('Get Ops POC slack ID').item.json.info.slackId }}>\nASM: <@{{ $('Get ASM slack ID').item.json.info.slackId }}>\n\n:rotating_light: *Action Required*\n*<@{{ $('Get Ops POC slack ID').item.json.info.slackId }}>:* Please monitor the request and follow up every *2 days* if no response is received. As per SLA, a maximum of *5 follow ups* should be completed (4 additional follow ups after the initial email), or until the channel is created and confirmation is received.\n\n📁 Output Sheet: https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?gid=64341339#gid=64341339\n\n🟢 Status: *Awaiting Vendor Response*\nCC: <@{{ $json.info.slackId }}>",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Check if property exists on original alert logs').item.json.slack_timestamp }}",
+              "reply_broadcast": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        -1296,
+        240
+      ],
+      "id": "a2d13eba-8252-4ffa-b807-c735ec038601",
+      "name": "Send a final success message",
+      "webhookId": "c3669730-a4ca-4ab1-8043-fe70c71ccae7",
+      "credentials": {
+        "slackApi": {
+          "id": "D9fjas7lNgiAldYb",
+          "name": "Atica SlackBot User OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ",
+          "mode": "list",
+          "cachedResultName": "CHANNEL CREATION REQUEST FORM  (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 64341339,
+          "mode": "list",
+          "cachedResultName": "Channnel Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18S0jC9ENQBY47JqGEqYqvsVaqVLh5oqARRdeymzZgtQ/edit#gid=64341339"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "UUID": "={{ $('Google Sheets Trigger').item.json.UUID }}",
+            "Status": "Success",
+            "gmail_message_id": "={{ $('getMessageId').item.json.messageId }}",
+            "mail_body": "={{ $('getMessageId').item.json.text }}",
+            "Timestamp": "={{ $('Google Sheets Trigger').item.json.Timestamp }}",
+            "User Email": "={{ $('Loop Over Items').item.json['User Email'] }}",
+            "Property ID": "={{ $('Loop Over Items').item.json['Property ID'] }}",
+            "Property Name": "={{ $('Loop Over Items').item.json['Property Name'] }}",
+            "Property Address": "={{ $('Google Sheets Trigger').item.json['Property Address'] }}",
+            "Ops POC": "={{ $('Loop Over Items').item.json['Ops POC'] }}",
+            "ASM": "={{ $('Loop Over Items').item.json.ASM }}",
+            "Property Sales Alies": "={{ $('Loop Over Items').item.json['Property Sales Alies'] }}",
+            "Original Slack ID": "={{ $('Check if property exists on original alert logs').item.json.slack_timestamp }}",
+            "New Slack ID": "={{ $json.message_timestamp }}"
+          },
+          "matchingColumns": [
+            "UUID"
+          ],
+          "schema": [
+            {
+              "id": "UUID",
+              "displayName": "UUID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User Email",
+              "displayName": "User Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property ID",
+              "displayName": "Property ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Name",
+              "displayName": "Property Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Address",
+              "displayName": "Property Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total Channels to Activate",
+              "displayName": "Total Channels to Activate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ops POC",
+              "displayName": "Ops POC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Sales POC",
+              "displayName": "Sales POC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ASM",
+              "displayName": "ASM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Sales Alies",
+              "displayName": "Property Sales Alies",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isReactiveEnabled",
+              "displayName": "isReactiveEnabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isProactiveEnabled",
+              "displayName": "isProactiveEnabled",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Channel to Activate",
+              "displayName": "Channel to Activate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gmail_message_id",
+              "displayName": "gmail_message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mail_body",
+              "displayName": "mail_body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Original Slack ID",
+              "displayName": "Original Slack ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "New Slack ID",
+              "displayName": "New Slack ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1008,
+        240
+      ],
+      "id": "acc6035c-b9f4-42ed-a960-aa11ce3222ef",
+      "name": "Update Slack ID's",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4RX45AAYwO6sbqgw",
+          "name": "Google Sheets - alerts@aticaglobal.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://metabase.aticastays.com/api/card/6996/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "metabaseApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"ignore_cache\": false,\n  \"collection_preview\": false,\n  \"parameters\": [\n    {\n      \"id\": \"575e453f-f246-4ff8-bcc5-b9352789af7d\",\n      \"type\": \"string/=\",\n      \"value\": [\n        \"{{ $json['Property ID'] }}\"\n      ],\n      \"target\": [\n        \"variable\",\n        [\n          \"template-tag\",\n          \"property_id\"\n        ]\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -2848,
+        -560
+      ],
+      "id": "b0c85f77-b5c7-422e-9950-62fa6bc320f5",
+      "name": "HTTP Request",
+      "credentials": {
+        "metabaseApi": {
+          "id": "ieR1reMUuNJ79T8m",
+          "name": "Metabase Bonish account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "On form submission1": {
+      "main": [
+        [
+          {
+            "node": "Log Submission (Daily Tracker)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Correct User Email format": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Submission (Daily Tracker)": {
+      "main": [
+        [
+          {
+            "node": "Get Today's Submission Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Today's Submission Count": {
+      "main": [
+        [
+          {
+            "node": "Calculate Submission Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Submission Count": {
+      "main": [
+        [
+          {
+            "node": "Check Daily Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Daily Limit": {
+      "main": [
+        [
+          {
+            "node": "Get user slack ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Correct User Email format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Meta Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getMessageId": {
+      "main": [
+        [
+          {
+            "node": "If messsage_id exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "getMessageId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an email": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meta Data": {
+      "main": [
+        [
+          {
+            "node": "Check lead status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Ops POC slack ID": {
+      "main": [
+        [
+          {
+            "node": "Get ASM slack ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get ASM slack ID": {
+      "main": [
+        [
+          {
+            "node": "Get Ops Manager Slack ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Ops Manager Slack ID": {
+      "main": [
+        [
+          {
+            "node": "Send a final success message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Convert multiple items into single",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Channel Poc Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pair Item": {
+      "main": [
+        [
+          {
+            "node": "Insert Data into Master Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get user slack ID": {
+      "main": [
+        [
+          {
+            "node": "Get Slack ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Slack ID": {
+      "main": [
+        [
+          {
+            "node": "Alert: Daily Limit Reached",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check lead status": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Channel Poc Details": {
+      "main": [
+        [
+          {
+            "node": "Map Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Fields": {
+      "main": [
+        [
+          {
+            "node": "If channel exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If channel exists": {
+      "main": [
+        [
+          {
+            "node": "Update status to \"Inprogress\"",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update status to \"Inprogress\"": {
+      "main": [
+        [
+          {
+            "node": "Correct Email Mapping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Correct Email Mapping": {
+      "main": [
+        [
+          {
+            "node": "Add Final Field Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Final Field Items": {
+      "main": [
+        [
+          {
+            "node": "Send an email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Final data": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If messsage_id exists": {
+      "main": [
+        [
+          {
+            "node": "Update Final data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert multiple items into single": {
+      "main": [
+        [
+          {
+            "node": "Check if property exists on original alert logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if property exists on original alert logs": {
+      "main": [
+        [
+          {
+            "node": "Map field items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map field items": {
+      "main": [
+        [
+          {
+            "node": "Get Ops POC slack ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a final success message": {
+      "main": [
+        [
+          {
+            "node": "Update Slack ID's",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Pair Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1f94363f25e55dc987182757c536c5305765b4d0b34a34b8dcd7e2aef507441f"
+  }
+}
